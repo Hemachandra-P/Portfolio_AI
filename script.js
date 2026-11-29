@@ -1,1052 +1,748 @@
-// This code was created by HEMACHANDRA.
-// Unauthorized copying, distribution, or modification of this code, in whole or in part, is strictly prohibited without prior written permission.
-// Please do not remove or alter the credit to the original creator. If you wish to use this code for personal or commercial purposes, kindly contact the creator for permissions.
-// Thank you for respecting the work and effort that went into creating this code.
+/* ==========================================================================
+   HEMACHANDRA PORTFOLIO — INTERACTION & MOTION ENGINE (2026)
+   ========================================================================== */
 
-/* ==========================================================
-   SOLAR SYSTEM BACKGROUND
-   Stars + orbiting planets from the supplied demo.
-   ========================================================== */
-const canvas = document.getElementById('starCanvas');
-const ctx = canvas ? canvas.getContext('2d') : null;
-let stars = [];
-const STAR_COUNT = 220;
+'use strict';
 
-function resizeSolarBackground() {
-    if (!canvas || !ctx) return;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    stars = Array.from({ length: STAR_COUNT }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.4 + 0.3,
-        baseAlpha: Math.random() * 0.55 + 0.25,
-        twinkleSpeed: Math.random() * 0.03 + 0.015,
-        phase: Math.random() * Math.PI * 2,
-        driftX: (Math.random() - 0.5) * 0.05,
-        driftY: (Math.random() - 0.5) * 0.05
-    }));
+/* ==========================================================================
+   1. FOOTER YEAR
+   ========================================================================== */
+const yearEl = document.getElementById('currentYear');
+if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
 }
 
-function drawSolarStars() {
-    if (!canvas || !ctx) return;
+/* ==========================================================================
+   2. CINEMATIC PRELOADER & HERO ENTRANCE
+   ========================================================================== */
+function runHeroEntrance() {
+    if (reduceMotion || typeof gsap === 'undefined') return;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    for (const star of stars) {
-        star.phase += star.twinkleSpeed;
-
-        // Faster twinkling while keeping the clean, non-glowing star style.
-        const twinkle = (Math.sin(star.phase) + 1) / 2;
-        const alpha = star.baseAlpha + Math.sin(star.phase) * 0.38;
-
-        star.x += star.driftX;
-        star.y += star.driftY;
-
-        if (star.x < 0) star.x = canvas.width;
-        if (star.x > canvas.width) star.x = 0;
-        if (star.y < 0) star.y = canvas.height;
-        if (star.y > canvas.height) star.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.r * (0.85 + twinkle * 0.3), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${Math.max(0.06, Math.min(1, alpha))})`;
-        ctx.fill();
-    }
-
-    requestAnimationFrame(drawSolarStars);
-}
-
-const solarSystem = document.getElementById('solarSystem');
-
-const planetsConfig = [
-    // radius, size, duration, visual class
-    [96,  16, 10, 'planet-mercury'],
-    [150, 20, 17, 'planet-earth'],
-    [210, 19, 25, 'planet-mars'],
-    [275, 31, 36, 'planet-jupiter'],
-    [350, 27, 49, 'planet-saturn']
-];
-
-if (solarSystem) {
-    planetsConfig.forEach(([radius, size, duration, visualClass]) => {
-        const orbit = document.createElement('div');
-        orbit.className = 'solar-orbit';
-        orbit.style.width = radius * 2 + 'px';
-        orbit.style.height = radius * 2 + 'px';
-        orbit.style.animationDuration = duration + 's';
-
-        const delay = -Math.random() * duration;
-        orbit.style.animationDelay = delay + 's';
-
-        // Saturn gets a separate ring element so the ring is truly behind the planet.
-        // Keeping it outside the planet's own stacking context prevents the ring from
-        // appearing painted on top of the sphere.
-        if (visualClass === 'planet-saturn') {
-            const ring = document.createElement('div');
-            ring.className = 'saturn-ring';
-            ring.setAttribute('aria-hidden', 'true');
-            orbit.appendChild(ring);
-        }
-
-        const planet = document.createElement('div');
-        planet.className = `solar-planet ${visualClass}`;
-        planet.style.width = size + 'px';
-        planet.style.height = size + 'px';
-        planet.style.animationDuration = duration + 's';
-        planet.style.animationDelay = delay + 's';
-
-        orbit.appendChild(planet);
-        solarSystem.appendChild(orbit);
+    gsap.from('.hero-anim', {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
     });
 }
 
-window.addEventListener('resize', resizeSolarBackground);
-resizeSolarBackground();
-if (canvas && ctx) requestAnimationFrame(drawSolarStars);
+document.addEventListener('DOMContentLoaded', () => {
+    const preloader = document.getElementById('preloader');
+    const bar = document.getElementById('preloaderBar');
+    const percentEl = document.getElementById('preloaderPercent');
+    const textEl = document.getElementById('preloaderText');
 
+    if (!preloader) {
+        runHeroEntrance();
+        return;
+    }
+
+    if (reduceMotion) {
+        preloader.classList.add('is-done');
+        setTimeout(() => preloader.remove(), 100);
+        return;
+    }
+
+    const stages = [
+        'Initializing experience...',
+        'Loading AI & operations profile...',
+        'Preparing 7 project showcases...',
+        'Ready.'
+    ];
+
+    let progress = 0;
+    const timer = setInterval(() => {
+        progress += 4;
+        if (progress > 100) progress = 100;
+
+        if (bar) bar.style.width = `${progress}%`;
+        if (percentEl) percentEl.textContent = `${String(progress).padStart(2, '0')}%`;
+
+        if (textEl) {
+            const stageIndex = Math.min(stages.length - 1, Math.floor(progress / 30));
+            textEl.textContent = stages[stageIndex];
+        }
+
+        if (progress >= 100) {
+            clearInterval(timer);
+            preloader.classList.add('is-done');
+            runHeroEntrance();
+            setTimeout(() => preloader.remove(), 600);
+        }
+    }, 28);
+});
+
+/* ==========================================================================
+   3. HERO PARTICLE CANVAS (PAUSES WHEN OFFSCREEN)
+   ========================================================================== */
+(() => {
+    const canvas = document.getElementById('heroParticles');
+    if (!canvas || reduceMotion) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let rafId = null;
+    let isHeroVisible = true;
+    const pointer = { x: null, y: null };
+
+    const count = window.innerWidth < 768 ? 36 : 75;
+
+    function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.6 + 0.6,
+            alpha: Math.random() * 0.5 + 0.2
+        }));
+    }
+
+    function tick() {
+        if (!isHeroVisible) {
+            rafId = null;
+            return;
+        }
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0) p.x = width;
+            if (p.x > width) p.x = 0;
+            if (p.y < 0) p.y = height;
+            if (p.y > height) p.y = 0;
+
+            if (pointer.x !== null && !isTouchDevice) {
+                const dx = p.x - pointer.x;
+                const dy = p.y - pointer.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 110 && dist > 0) {
+                    p.x += (dx / dist) * 0.75;
+                    p.y += (dy / dist) * 0.75;
+                }
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(245, 245, 245, ${p.alpha})`;
+            ctx.fill();
+        }
+
+        rafId = requestAnimationFrame(tick);
+    }
+
+    const heroSection = document.getElementById('home');
+    if (heroSection && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            isHeroVisible = entries[0].isIntersecting;
+            if (isHeroVisible && !rafId) {
+                rafId = requestAnimationFrame(tick);
+            }
+        }, { threshold: 0.05 });
+        io.observe(heroSection);
+    }
+
+    window.addEventListener('resize', resize);
+    if (!isTouchDevice) {
+        window.addEventListener('pointermove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+        }, { passive: true });
+    }
+
+    resize();
+    rafId = requestAnimationFrame(tick);
+})();
+
+/* ==========================================================================
+   4. TYPING ROLE EFFECT
+   ========================================================================== */
+(() => {
+    const typingEl = document.getElementById('typing');
+    if (!typingEl) return;
+
+    const roles = [
+        'Technology & Management Professional',
+        'Operations & Technology',
+        'AI Governance Enthusiast',
+        'Business & Product Operations',
+        'Technology Strategy & Innovation'
+    ];
+
+    if (reduceMotion) {
+        typingEl.textContent = roles[0];
+        return;
+    }
+
+    let roleIndex = 0;
+    let charIndex = roles[0].length;
+    let deleting = true;
+
+    function loop() {
+        const current = roles[roleIndex];
+        if (!deleting) {
+            typingEl.textContent = current.substring(0, charIndex++);
+        } else {
+            typingEl.textContent = current.substring(0, charIndex--);
+        }
+
+        let delay = deleting ? 40 : 75;
+        if (!deleting && charIndex === current.length + 1) {
+            delay = 1700;
+            deleting = true;
+        } else if (deleting && charIndex < 0) {
+            deleting = false;
+            charIndex = 0;
+            roleIndex = (roleIndex + 1) % roles.length;
+            delay = 350;
+        }
+        setTimeout(loop, delay);
+    }
+
+    setTimeout(loop, 1800);
+})();
+
+/* ==========================================================================
+   5. NAVIGATION, MOBILE DRAWER & SCROLL PROGRESS
+   ========================================================================== */
+const mainNav = document.getElementById('mainNav');
+const scrollProgress = document.getElementById('scrollProgress');
+const scrollToTopBtn = document.getElementById('scrollToTop');
 const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const mobileCloseBtn = document.getElementById('mobileCloseBtn');
 const mobileNav = document.getElementById('mobileNav');
 const mobileOverlay = document.getElementById('mobileOverlay');
-const scrollDownArrow = document.querySelector('.scroll-down');
-function toggleMobileMenu() {
-    mobileMenuToggle.classList.toggle('active');
-    mobileNav.classList.toggle('active');
-    mobileOverlay.classList.toggle('active');
-    document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+
+function openMobileMenu() {
+    if (!mobileNav) return;
+    mobileMenuToggle?.classList.add('active');
+    mobileMenuToggle?.setAttribute('aria-expanded', 'true');
+    mobileNav.classList.add('active');
+    mobileOverlay?.classList.add('active');
+    document.body.style.overflow = 'hidden';
 }
+
 function closeMobileMenu() {
-    mobileMenuToggle.classList.remove('active');
+    if (!mobileNav) return;
+    mobileMenuToggle?.classList.remove('active');
+    mobileMenuToggle?.setAttribute('aria-expanded', 'false');
     mobileNav.classList.remove('active');
-    mobileOverlay.classList.remove('active');
+    mobileOverlay?.classList.remove('active');
     document.body.style.overflow = '';
 }
 
-mobileMenuToggle.addEventListener('click', toggleMobileMenu);
-document.querySelectorAll('.mobile-nav a').forEach(link => {
+mobileMenuToggle?.addEventListener('click', () => {
+    if (mobileNav?.classList.contains('active')) closeMobileMenu();
+    else openMobileMenu();
+});
+mobileCloseBtn?.addEventListener('click', closeMobileMenu);
+mobileOverlay?.addEventListener('click', closeMobileMenu);
+document.querySelectorAll('.mobile-link').forEach(link => {
     link.addEventListener('click', closeMobileMenu);
 });
-const fadeElements = document.querySelectorAll('.fade-in');
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, { threshold: 0.1 });
-fadeElements.forEach(element => {
-    observer.observe(element);
-});
-const nav = document.getElementById('mainNav');
-let lastScrollTop = 0;
-window.addEventListener('scroll', function () {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    if (scrollTop > 50) {
-        nav.classList.add('scrolled');
-    } else {
-        nav.classList.remove('scrolled');
-    }
-    if (scrollTop > 100) {
-        scrollDownArrow.style.opacity = '0';
-        scrollDownArrow.style.visibility = 'hidden';
-        scrollDownArrow.style.transform = 'translateX(-50%) translateY(20px)';
-    } else {
-        scrollDownArrow.style.opacity = '1';
-        scrollDownArrow.style.visibility = 'visible';
-        scrollDownArrow.style.transform = 'translateX(-50%) translateY(0)';
+
+// Scroll state + progress bar + timeline spine fill
+const timelineSection = document.getElementById('experience');
+const timelineFill = document.getElementById('timelineProgress');
+
+let scrollTicking = false;
+function onScroll() {
+    const y = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (scrollProgress && maxScroll > 0) {
+        scrollProgress.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
     }
 
-    lastScrollTop = scrollTop;
-});
-const scrollToTopBtn = document.getElementById('scrollToTop');
-window.addEventListener('scroll', function () {
-    if (window.pageYOffset > 300) {
-        scrollToTopBtn.classList.add('visible');
-    } else {
-        scrollToTopBtn.classList.remove('visible');
+    if (mainNav) {
+        mainNav.classList.toggle('scrolled', y > 40);
     }
+
+    if (scrollToTopBtn) {
+        scrollToTopBtn.classList.toggle('visible', y > 400);
+    }
+
+    if (timelineSection && timelineFill) {
+        const rect = timelineSection.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const progress = Math.max(0, Math.min(1, (vh * 0.65 - rect.top) / (rect.height * 0.8)));
+        timelineFill.style.height = `${progress * 100}%`;
+    }
+
+    scrollTicking = false;
+}
+
+window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+        requestAnimationFrame(onScroll);
+        scrollTicking = true;
+    }
+}, { passive: true });
+onScroll();
+
+scrollToTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
 
-scrollToTopBtn.addEventListener('click', function () {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-});
+// Active nav highlighting
+const sections = document.querySelectorAll('main > section[id]');
+const navAnchors = document.querySelectorAll('.desktop-nav .nav-link, .mobile-link');
 
+if ('IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute('id');
+            navAnchors.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+            });
+        });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+
+    sections.forEach(sec => sectionObserver.observe(sec));
+}
+
+// Smooth anchor scrolling with header offset
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
 
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-            e.preventDefault();
-            closeMobileMenu();
-            const headerHeight = nav.offsetHeight;
-            const targetPosition = targetElement.offsetTop - headerHeight;
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
-        }
+        e.preventDefault();
+        closeMobileMenu();
+        const offset = mainNav ? mainNav.offsetHeight : 0;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset + 8;
+        window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
 });
 
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
-function highlightNavLink() {
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        const navHeight = nav.offsetHeight;
-        if (window.scrollY >= (sectionTop - navHeight - 100)) {
-            current = section.getAttribute('id');
-        }
-    });
+/* ==========================================================================
+   6. CUSTOM CURSOR & MAGNETIC BUTTONS (DESKTOP ONLY)
+   ========================================================================== */
+if (!isTouchDevice && !reduceMotion) {
+    const ring = document.getElementById('cursorRing');
+    const dot = document.getElementById('cursorDot');
 
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
+    if (ring && dot) {
+        let mx = 0, my = 0, rx = 0, ry = 0;
+
+        window.addEventListener('pointermove', (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            document.body.classList.add('cursor-active');
+            dot.style.left = `${mx}px`;
+            dot.style.top = `${my}px`;
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', () => {
+            document.body.classList.remove('cursor-active');
+        });
+
+        function followRing() {
+            rx += (mx - rx) * 0.18;
+            ry += (my - ry) * 0.18;
+            ring.style.left = `${rx}px`;
+            ring.style.top = `${ry}px`;
+            requestAnimationFrame(followRing);
         }
+        requestAnimationFrame(followRing);
+
+        document.querySelectorAll('a, button, .project-showcase-card, .editorial-pillar').forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+    }
+
+    document.querySelectorAll('.magnetic').forEach(btn => {
+        btn.addEventListener('pointermove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+        });
     });
 }
 
-window.addEventListener('scroll', highlightNavLink);
-const styleActive = document.createElement('style');
-styleActive.textContent = `
-        .nav-links a.active,
-        .mobile-nav a.active {
-            color: var(--primary) !important;
-        }
-        
-        .nav-links a.active::after {
-            width: 100% !important;
-        }
-        
-        .mobile-nav a.active {
-            background: rgba(99, 102, 241, 0.15) !important;
-        }
-    `;
-document.head.appendChild(styleActive);
+/* ==========================================================================
+   7. PROJECT VIDEO PREVIEW TOGGLE
+   ========================================================================== */
+document.querySelectorAll('.project-showcase-card').forEach(card => {
+    const btn = card.querySelector('.video-toggle-btn');
+    const video = card.querySelector('.project-video-layer');
+    if (!btn || !video) return;
 
-function showSecurityPopup(message) {
-    const existingPopup = document.getElementById('securityPopup');
-    const existingOverlay = document.getElementById('securityPopupOverlay');
-    if (existingPopup) existingPopup.remove();
-    if (existingOverlay) existingOverlay.remove();
-    const overlay = document.createElement('div');
-    overlay.id = 'securityPopupOverlay';
-    document.body.appendChild(overlay);
-    const popup = document.createElement('div');
-    popup.id = 'securityPopup';
-    popup.innerHTML = `
-                <div style="margin-bottom: 20px;">
-                    <div style="width: 60px; height: 60px; background: var(--gradient-1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
-                        <i class="fas fa-shield-alt" style="font-size: 24px; color: white;"></i>
-                    </div>
-                    <h3 style="color: white; margin-bottom: 10px;">Security Notice</h3>
-                    <p style="color: var(--gray); line-height: 1.5;">${message}</p>
-                </div>
-                <button id="closePopup" style="
-                    background: var(--gradient-1);
-                    color: white;
-                    border: none;
-                    padding: 12px 30px;
-                    border-radius: 8px;
-                    font-weight: 600;
-                    cursor: pointer;
-                    font-size: 1rem;
-                    transition: all 0.3s ease;
-                ">Understood</button>
-            `;
-    document.body.appendChild(popup);
-    document.getElementById('closePopup').addEventListener('click', function () {
-        popup.remove();
-        overlay.remove();
-    });
-    overlay.addEventListener('click', function () {
-        popup.remove();
-        overlay.remove();
-    });
-    setTimeout(() => {
-        if (document.body.contains(popup)) {
-            popup.remove();
-            overlay.remove();
-        }
-    }, 5000);
-}
-document.addEventListener('contextmenu', function (e) {
-    e.preventDefault();
-    showSecurityPopup('Right-click is disabled on this page.');
-    return false;
-});
+    btn.addEventListener('click', () => {
+        const isPlaying = card.classList.contains('video-playing');
 
-document.addEventListener('keydown', function (e) {
+        // Pause any other playing project videos
+        document.querySelectorAll('.project-showcase-card.video-playing').forEach(other => {
+            if (other !== card) {
+                other.classList.remove('video-playing');
+                const otherVid = other.querySelector('.project-video-layer');
+                const otherBtn = other.querySelector('.video-toggle-btn');
+                otherVid?.pause();
+                if (otherBtn) otherBtn.innerHTML = '<i class="fas fa-play"></i> <span>Preview Reel</span>';
+            }
+        });
 
-    if (e.key === 'F12' || e.keyCode === 123) {
-        e.preventDefault();
-        showSecurityPopup('Developer tools are disabled.');
-        return false;
-    }
-
-    if ((e.ctrlKey && e.shiftKey && e.key === 'I') || (e.metaKey && e.altKey && e.key === 'i')) {
-        e.preventDefault();
-        showSecurityPopup('Developer tools are disabled.');
-        return false;
-    }
-
-    if ((e.ctrlKey && e.shiftKey && e.key === 'J') || (e.metaKey && e.altKey && e.key === 'j')) {
-        e.preventDefault();
-        showSecurityPopup('Developer tools are disabled.');
-        return false;
-    }
-
-    if ((e.ctrlKey && e.key === 'u') || (e.metaKey && e.key === 'u')) {
-        e.preventDefault();
-        showSecurityPopup('Viewing page source is disabled.');
-        return false;
-    }
-
-    if ((e.ctrlKey && e.shiftKey && e.key === 'C') || (e.metaKey && e.altKey && e.key === 'c')) {
-        e.preventDefault();
-        showSecurityPopup('Inspect element is disabled.');
-        return false;
-    }
-});
-
-document.addEventListener('selectstart', function (e) {
-    e.preventDefault();
-    return false;
-});
-
-document.addEventListener('dragstart', function (e) {
-    if (e.target.tagName === 'IMG') {
-        e.preventDefault();
-        return false;
-    }
-});
-
-let devtoolsOpen = false;
-setInterval(() => {
-    const start = performance.now();
-    console.debug('DevTools Check');
-    const end = performance.now();
-
-    if (end - start > 100) {
-        if (!devtoolsOpen) {
-            devtoolsOpen = true;
-            showSecurityPopup('Developer tools detected. Please close them.');
-        }
-    } else {
-        devtoolsOpen = false;
-    }
-    // Clear console to prevent spam
-    console.clear();
-
-}, 1000);
-
-const roles = [
-    "Technology & Management Professional",
-    "Operations & Technology",
-    "AI Governance Enthusiast",
-    "Business & Product Operations",
-    "Technology Strategy & Innovation"
-];
-
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-const typingElement = document.getElementById("typing");
-
-function typeEffect() {
-    if (!typingElement) return;
-
-    const currentRole = roles[roleIndex];
-
-    if (!deleting) {
-        typingElement.textContent = currentRole.substring(0, charIndex++);
-    } else {
-        typingElement.textContent = currentRole.substring(0, charIndex--);
-    }
-
-    let speed = deleting ? 50 : 100;
-
-    if (!deleting && charIndex === currentRole.length + 1) {
-        speed = 1500;
-        deleting = true;
-    }
-
-    if (deleting && charIndex === 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-    }
-
-    setTimeout(typeEffect, speed);
-}
-
-typeEffect();
-/* ================= AI Boot Screen ================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const bootScreen = document.getElementById("bootScreen");
-    const progressBar = document.getElementById("progressBar");
-    const loadingPercent = document.getElementById("loadingPercent");
-    const mobileProgressBar = document.getElementById("mobileProgressBar");
-    const mobilePercent = document.getElementById("mobilePercent");
-    const lines = window.innerWidth <= 768
-        ? document.querySelectorAll(".mobile-line")
-        : document.querySelectorAll("#terminal .line");
-
-    let progress = 0;
-    let lineIndex = 0;
-
-    /* Terminal Lines */
-
-    const lineTimer = setInterval(() => {
-
-        if (lineIndex < lines.length) {
-
-            lines[lineIndex].style.opacity = "1";
-            lineIndex++;
-
+        if (isPlaying) {
+            card.classList.remove('video-playing');
+            video.pause();
+            btn.innerHTML = '<i class="fas fa-play"></i> <span>Preview Reel</span>';
         } else {
-
-            clearInterval(lineTimer);
-
+            card.classList.add('video-playing');
+            video.play().catch(() => {});
+            btn.innerHTML = '<i class="fas fa-pause"></i> <span>Interactive UI</span>';
         }
-
-    }, 450);
-
-    /* Progress */
-
-    /* Progress */
-
-    const progressTimer = setInterval(() => {
-
-        progress++;
-
-        if (progressBar)
-            progressBar.style.width = progress + "%";
-
-        if (loadingPercent)
-            loadingPercent.textContent = progress + "%";
-
-        if (mobileProgressBar)
-            mobileProgressBar.style.width = progress + "%";
-
-        if (mobilePercent)
-            mobilePercent.textContent = progress + "%";
-
-        if (progress >= 100) {
-
-            clearInterval(progressTimer);
-
-            document.body.classList.add("loader-finished");
-
-            bootScreen.style.transition = "opacity .6s ease";
-            bootScreen.style.opacity = "0";
-
-            setTimeout(() => {
-                bootScreen.remove();
-            }, 600);
-
-        }
-
-    }, 25);
-});
-/* ==========================================
-   CURSOR GLOW
-========================================== */
-
-const glow = document.getElementById("cursorGlow");
-
-document.addEventListener("mousemove", (e) => {
-
-    glow.style.left = e.clientX + "px";
-    glow.style.top = e.clientY + "px";
-
+    });
 });
 
+/* ==========================================================================
+   8. GSAP SCROLL CHOREOGRAPHY
+   ========================================================================== */
+window.addEventListener('load', () => {
+    if (reduceMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray('.reveal-block').forEach(el => {
+        gsap.from(el, {
+            y: 34,
+            opacity: 0,
+            duration: 0.75,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+                trigger: el,
+                start: 'top 86%',
+                once: true
+            }
+        });
+    });
+
+    gsap.utils.toArray('.reveal-card').forEach(card => {
+        gsap.from(card, {
+            y: 36,
+            opacity: 0,
+            duration: 0.75,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 88%',
+                once: true
+            }
+        });
+    });
+
+    gsap.utils.toArray('.reveal-timeline').forEach(entry => {
+        gsap.from(entry, {
+            x: -24,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+                trigger: entry,
+                start: 'top 86%',
+                once: true
+            }
+        });
+    });
+});
+
+/* ==========================================================================
+   9. PROJECT CASE STUDY DATA & MODAL
+   ========================================================================== */
 const projects = {
-
     malware: {
-
-        title: "Android Malware Detection Using Static & Dynamic Analysis",
-
-        overview: "A research-based Android malware detection system that combines Machine Learning and Deep Learning techniques to identify malicious Android applications using both static and dynamic analysis.",
-
-        problem: "Traditional signature-based malware detection struggles to identify newly emerging malware variants, making Android devices vulnerable to modern threats.",
-
-        solution: "Designed a hybrid malware detection pipeline that extracts application features, preprocesses the dataset, trains multiple machine learning models, and compares their performance for effective malware classification.",
-
+        title: 'Android Malware Detection Using Static & Dynamic Analysis',
+        overview: 'A research-based Android malware detection system that combines Machine Learning and Deep Learning techniques to identify malicious Android applications using both static and dynamic analysis.',
+        problem: 'Traditional signature-based malware detection struggles to identify newly emerging malware variants, making Android devices vulnerable to modern threats.',
+        solution: 'Designed a hybrid malware detection pipeline that extracts application features, preprocesses the dataset, trains multiple machine learning models, and compares their performance for effective malware classification.',
         features: [
-            "Static & Dynamic Analysis",
-            "Feature Extraction",
-            "Machine Learning Models",
-            "1D-CNN Deep Learning Model",
-            "Research Publication"
+            'Static & Dynamic Analysis',
+            'Feature Extraction',
+            'Machine Learning Models',
+            '1D-CNN Deep Learning Model',
+            'Research Publication (ICICST 2026, NIT Jalandhar)'
         ],
-
-        technologies: [
-            "Python",
-            "Scikit-learn",
-            "TensorFlow",
-            "Pandas",
-            "NumPy",
-            "1D-CNN"
-        ],
-
-        workflow: [
-            "Dataset Collection",
-            "Feature Extraction",
-            "Data Preprocessing",
-            "Model Training",
-            "Prediction & Classification"
-        ],
-
-        outcome: "Successfully developed an Android malware detection system demonstrating how Machine Learning and Deep Learning techniques can improve malware identification.",
-
-        learnings: [
-            "Cyber Security",
-            "Machine Learning",
-            "Deep Learning",
-            "Feature Engineering",
-            "Research Methodology"
-        ],
-
-        github: "https://github.com/Hemachandra-P/Android-malware-Detection-using-Static-and-Dynamic-Analysis"
-
+        technologies: ['Python', 'Scikit-learn', 'TensorFlow', 'Pandas', 'NumPy', '1D-CNN'],
+        workflow: ['Dataset Collection', 'Feature Extraction', 'Data Preprocessing', 'Model Training', 'Prediction & Classification'],
+        outcome: 'Successfully developed an Android malware detection system demonstrating how Machine Learning and Deep Learning techniques can improve malware identification.',
+        learnings: ['Cyber Security', 'Machine Learning', 'Deep Learning', 'Feature Engineering', 'Research Methodology'],
+        github: 'https://github.com/Hemachandra-P/Android-malware-Detection-using-Static-and-Dynamic-Analysis',
+        demo: 'https://android-malware-detection-using-static-ruxt.onrender.com/'
     },
     orvenChatbot: {
-
-        title: "ORVEN AI Chatbot",
-
-        overview: "A full-stack AI workspace built for intelligent conversations, research, coding, image generation, web exploration, memory, and everyday productivity.",
-
-        problem: "AI tools are often fragmented across separate interfaces for chat, research, coding, image generation, and productivity. ORVEN brings these workflows together in one interactive workspace.",
-
-        solution: "Developed a modern Next.js AI workspace powered by Cloudflare Workers AI, with tool-based workflows, web research, image generation, memory, usage tracking, voice input, and an interactive 3D robot experience.",
-
+        title: 'ORVEN AI Chatbot',
+        overview: 'A full-stack AI workspace built for intelligent conversations, research, coding, image generation, web exploration, memory, and everyday productivity.',
+        problem: 'AI tools are often fragmented across separate interfaces for chat, research, coding, image generation, and productivity. ORVEN brings these workflows together in one interactive workspace.',
+        solution: 'Developed a modern Next.js AI workspace powered by Cloudflare Workers AI, with tool-based workflows, web research, image generation, memory, usage tracking, voice input, and an interactive 3D robot experience.',
         features: [
-            "General AI Conversations",
-            "Web Search & Page Browsing",
-            "AI Image Generation",
-            "Image Understanding",
-            "Code Generation & Review",
-            "AI Memory",
-            "Voice Input",
-            "Interactive 3D Robot"
+            'General AI Conversations',
+            'Web Search & Page Browsing',
+            'AI Image Generation',
+            'Image Understanding',
+            'Code Generation & Review',
+            'AI Memory',
+            'Voice Input',
+            'Interactive 3D Robot'
         ],
-
-        technologies: [
-            "Next.js",
-            "React",
-            "TypeScript",
-            "Cloudflare Workers AI",
-            "Cloudflare KV",
-            "Three.js",
-            "OpenNext"
-        ],
-
-        workflow: [
-            "User Prompt",
-            "Intent & Tool Selection",
-            "AI Model Processing",
-            "Tool Execution",
-            "Response Generation",
-            "Memory & Usage Tracking"
-        ],
-
-        outcome: "Successfully built and deployed ORVEN AI as a full-stack AI workspace on Cloudflare Workers, integrating AI inference, tools, memory, usage limits, and an interactive user experience.",
-
-        learnings: [
-            "Full-Stack AI Development",
-            "AI Agent Workflows",
-            "Cloudflare Workers AI",
-            "Next.js API Architecture",
-            "Three.js Interaction",
-            "Cloud Deployment"
-        ],
-
-        github: "https://github.com/Hemachandra-P/ORVEN-AI-CHATBOT",
-        demo: "https://orven-ai.hemachandrajoy176.workers.dev"
-
+        technologies: ['Next.js', 'React', 'TypeScript', 'Cloudflare Workers AI', 'Cloudflare KV', 'Three.js', 'OpenNext'],
+        workflow: ['User Prompt', 'Intent & Tool Selection', 'AI Model Processing', 'Tool Execution', 'Response Generation', 'Memory & Usage Tracking'],
+        outcome: 'Successfully built and deployed ORVEN AI as a full-stack AI workspace on Cloudflare Workers, integrating AI inference, tools, memory, usage limits, and an interactive user experience.',
+        learnings: ['Full-Stack AI Development', 'AI Agent Workflows', 'Cloudflare Workers AI', 'Next.js API Architecture', 'Three.js Interaction', 'Cloud Deployment'],
+        github: 'https://github.com/Hemachandra-P/ORVEN-AI-CHATBOT',
+        demo: 'https://orven-ai.hemachandrajoy176.workers.dev'
     },
-
     fakeNews: {
-
-        title: "Fake News Detection Using Machine Learning",
-
-        overview: "A machine learning-based fake news detection system designed to classify news articles as genuine or fake by analyzing textual content through Natural Language Processing (NLP) techniques.",
-
-        problem: "The rapid spread of misinformation across digital platforms makes it difficult for users to distinguish credible news from fake content, leading to misinformation and public confusion.",
-
-        solution: "Developed an end-to-end text classification pipeline involving data preprocessing, TF-IDF vectorization, model training, and comparative evaluation of multiple machine learning algorithms to identify fake news articles.",
-
+        title: 'Fake News Detection Using Machine Learning',
+        overview: 'A machine learning-based fake news detection system designed to classify news articles as genuine or fake by analyzing textual content through Natural Language Processing (NLP) techniques.',
+        problem: 'The rapid spread of misinformation across digital platforms makes it difficult for users to distinguish credible news from fake content, leading to misinformation and public confusion.',
+        solution: 'Developed an end-to-end text classification pipeline involving data preprocessing, TF-IDF vectorization, model training, and comparative evaluation of multiple machine learning algorithms to identify fake news articles.',
         features: [
-            "Text Preprocessing",
-            "TF-IDF Feature Extraction",
-            "Multiple ML Model Comparison",
-            "Real-time News Classification",
-            "NLP-based Text Analysis"
+            'Text Preprocessing',
+            'TF-IDF Feature Extraction',
+            'Multiple ML Model Comparison',
+            'Real-time News Classification',
+            'NLP-based Text Analysis'
         ],
-
-        technologies: [
-            "Python",
-            "Scikit-learn",
-            "Pandas",
-            "NumPy",
-            "NLTK",
-            "TF-IDF Vectorizer",
-            "XGBoost"
-        ],
-
-        workflow: [
-            "Dataset Collection",
-            "Text Cleaning & Preprocessing",
-            "TF-IDF Vectorization",
-            "Model Training",
-            "Prediction & Classification"
-        ],
-
-        outcome: "Successfully developed a fake news detection system capable of analyzing textual information and distinguishing between genuine and fake news articles using multiple machine learning models.",
-
-        learnings: [
-            "Natural Language Processing",
-            "Text Feature Engineering",
-            "Machine Learning Model Comparison",
-            "Model Evaluation",
-            "Data Preprocessing"
-        ],
-
-        github: "YOUR_FAKE_NEWS_GITHUB_LINK"
-
+        technologies: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'NLTK', 'TF-IDF Vectorizer', 'XGBoost'],
+        workflow: ['Dataset Collection', 'Text Cleaning & Preprocessing', 'TF-IDF Vectorization', 'Model Training', 'Prediction & Classification'],
+        outcome: 'Successfully developed a fake news detection system capable of analyzing textual information and distinguishing between genuine and fake news articles using multiple machine learning models.',
+        learnings: ['Natural Language Processing', 'Text Feature Engineering', 'Machine Learning Model Comparison', 'Model Evaluation', 'Data Preprocessing'],
+        github: 'https://github.com/Hemachandra-P/Fake-news-detection'
     },
     waterQuality: {
-
-        title: "AI-Powered Ganga Water Quality Assessment System",
-
-        description: "An academic research project applying Machine Learning techniques to analyze Ganga River water quality parameters and support intelligent environmental monitoring through predictive analytics.",
-
-        overview: "An academic research project focused on developing an AI-powered system for assessing Ganga River water quality using historical environmental datasets. The project investigates how machine learning can assist environmental monitoring by analyzing multiple water quality parameters and generating predictive insights.",
-
-        problem: "Traditional water quality assessment relies on laboratory testing and manual analysis, making continuous environmental monitoring time-consuming and resource-intensive. This research explores how machine learning can assist in predicting water quality using historical environmental data.",
-
-        solution: "Designed and developed a machine learning pipeline that preprocesses environmental datasets, performs feature engineering, trains predictive models, and generates water quality assessments to support environmental research and decision-making.",
-
+        title: 'AI-Powered Ganga Water Quality Assessment System',
+        overview: 'An academic research project focused on developing an AI-powered system for assessing Ganga River water quality using historical environmental datasets. The project investigates how machine learning can assist environmental monitoring by analyzing multiple water quality parameters and generating predictive insights.',
+        problem: 'Traditional water quality assessment relies on laboratory testing and manual analysis, making continuous environmental monitoring time-consuming and resource-intensive. This research explores how machine learning can assist in predicting water quality using historical environmental data.',
+        solution: 'Designed and developed a machine learning pipeline that preprocesses environmental datasets, performs feature engineering, trains predictive models, and generates water quality assessments to support environmental research and decision-making.',
         features: [
-            "Academic Research Project",
-            "Ganga River Water Quality Assessment",
-            "Machine Learning Prediction",
-            "Environmental Data Analysis",
-            "Feature Engineering",
-            "Predictive Analytics"
+            'Academic Research Project',
+            'Ganga River Water Quality Assessment',
+            'Machine Learning Prediction',
+            'Environmental Data Analysis',
+            'Feature Engineering',
+            'Predictive Analytics'
         ],
-
-        technologies: [
-            "Python",
-            "Scikit-learn",
-            "Pandas",
-            "NumPy",
-            "Matplotlib",
-            "Jupyter Notebook"
-        ],
-
-        workflow: [
-            "Historical Dataset Collection",
-            "Data Preprocessing",
-            "Exploratory Data Analysis",
-            "Feature Engineering",
-            "Model Training",
-            "Model Evaluation",
-            "Water Quality Prediction"
-        ],
-
-        outcome: "Successfully developed a machine learning-based environmental assessment system capable of analyzing historical Ganga River water quality data and generating predictive insights for academic research and environmental monitoring.",
-
-        learnings: [
-            "Environmental AI",
-            "Machine Learning",
-            "Predictive Analytics",
-            "Feature Engineering",
-            "Environmental Data Science",
-            "Research Methodology"
-        ],
-
-        github: "YOUR_WATER_QUALITY_GITHUB_LINK"
-
+        technologies: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter Notebook'],
+        workflow: ['Historical Dataset Collection', 'Data Preprocessing', 'Exploratory Data Analysis', 'Feature Engineering', 'Model Training', 'Model Evaluation', 'Water Quality Prediction'],
+        outcome: 'Successfully developed a machine learning-based environmental assessment system capable of analyzing historical Ganga River water quality data and generating predictive insights for academic research and environmental monitoring.',
+        learnings: ['Environmental AI', 'Machine Learning', 'Predictive Analytics', 'Feature Engineering', 'Environmental Data Science', 'Research Methodology'],
+        github: 'https://github.com/Hemachandra-P/Water_qualty_Prediction',
+        demo: 'https://water-probability-prediction-system-mft5.onrender.com/'
     },
     healthDiagnosis: {
-
-        title: "Web-Based Health Diagnosis System",
-
-        description: "An academic research project investigating the application of Convolutional Neural Networks (CNN) and Machine Learning techniques for intelligent healthcare diagnosis through a web-based decision support system.",
-
-        overview: "An academic research project exploring the application of Convolutional Neural Networks (CNN) and Machine Learning algorithms for intelligent healthcare diagnosis. The system integrates deep learning with a web-based platform to support preliminary disease prediction and demonstrate the potential of AI in healthcare decision support.",
-
-        problem: "Early disease diagnosis is critical for effective treatment, but timely medical assessment is not always accessible. This research investigates how CNN-based deep learning models can assist in preliminary disease prediction using medical data within an intelligent web application.",
-
-        solution: "Designed and developed a CNN-based healthcare diagnosis system by training deep learning and machine learning models on medical datasets and integrating them into a Django-based web application that provides preliminary diagnostic predictions through an intuitive user interface.",
-
+        title: 'Web-Based Health Diagnosis System',
+        overview: 'An academic research project exploring the application of Convolutional Neural Networks (CNN) and Machine Learning algorithms for intelligent healthcare diagnosis. The system integrates deep learning with a web-based platform to support preliminary disease prediction and demonstrate the potential of AI in healthcare decision support.',
+        problem: 'Early disease diagnosis is critical for effective treatment, but timely medical assessment is not always accessible. This research investigates how CNN-based deep learning models can assist in preliminary disease prediction using medical data within an intelligent web application.',
+        solution: 'Designed and developed a CNN-based healthcare diagnosis system by training deep learning and machine learning models on medical datasets and integrating them into a web application that provides preliminary diagnostic predictions through an intuitive user interface.',
         features: [
-            "Academic Research Project",
-            "CNN-Based Disease Prediction",
-            "Machine Learning Classification",
-            "Healthcare Decision Support",
-            "Interactive Web Application",
-            "Responsive User Interface"
+            'Academic Research Project',
+            'CNN-Based Disease Prediction',
+            'Machine Learning Classification',
+            'Healthcare Decision Support',
+            'Interactive Web Application',
+            'Responsive User Interface'
         ],
-
-        technologies: [
-            "Python",
-            "TensorFlow",
-            "Keras",
-            "CNN",
-            "Scikit-learn",
-            "Django",
-            "HTML",
-            "CSS",
-            "JavaScript"
-        ],
-
-        workflow: [
-            "Medical Dataset Collection",
-            "Data Preprocessing",
-            "Feature Engineering",
-            "CNN Model Training",
-            "Model Evaluation",
-            "Disease Prediction",
-            "Web Application Integration"
-        ],
-
-        outcome: "Successfully demonstrated how Convolutional Neural Networks (CNN) and Machine Learning techniques can be applied within an academic research project to support preliminary healthcare diagnosis through an integrated web-based application.",
-
-        learnings: [
-            "Deep Learning",
-            "Convolutional Neural Networks",
-            "Healthcare AI",
-            "Machine Learning",
-            "Model Training & Evaluation",
-            "Research Methodology"
-        ],
-
-        github: "YOUR_HEALTHCARE_GITHUB_LINK"
-
+        technologies: ['Java', 'MySQL', 'CNN', 'Ontology', 'Python', 'TensorFlow', 'Keras'],
+        workflow: ['Medical Dataset Collection', 'Data Preprocessing', 'Feature Engineering', 'CNN Model Training', 'Model Evaluation', 'Disease Prediction', 'Web Application Integration'],
+        outcome: 'Successfully demonstrated how Convolutional Neural Networks (CNN) and Machine Learning techniques can be applied within an academic research project to support preliminary healthcare diagnosis through an integrated web-based application.',
+        learnings: ['Deep Learning', 'Convolutional Neural Networks', 'Healthcare AI', 'Machine Learning', 'Model Training & Evaluation', 'Research Methodology'],
+        github: 'https://github.com/Hemachandra-P/Web-based-Health-Diagnosis-System',
+        demo: 'https://web-based-health-diagnosis-system-rohan.onrender.com/'
     },
     photography: {
-
-        title: "Photography Portfolio Website",
-
-        overview: "A modern photography portfolio website developed to showcase photographs through a responsive, visually appealing gallery with category-based organization and smooth user interactions.",
-
-        problem: "Traditional photo galleries often lack responsiveness, organization, and an engaging user experience for showcasing photography collections.",
-
-        solution: "Designed and developed a responsive portfolio website featuring categorized galleries, dynamic image management, and an optimized viewing experience across multiple devices.",
-
+        title: 'Photography Portfolio Website',
+        overview: 'A modern photography portfolio website developed to showcase 170+ photographs through a responsive, visually appealing gallery with category-based organization, cloud-based image storage, and an admin dashboard for gallery management.',
+        problem: 'Traditional photo galleries often lack responsiveness, organization, and an engaging user experience for showcasing photography collections.',
+        solution: 'Designed and developed a responsive portfolio website featuring categorized galleries, dynamic image management, cloud storage, and an optimized viewing experience across multiple devices.',
         features: [
-            "Responsive Gallery",
-            "Category Filtering",
-            "Lightbox Image Viewer",
-            "Dynamic Photo Management",
-            "Mobile-Friendly Design"
+            'Responsive Gallery (170+ Photographs)',
+            'Category Filtering',
+            'Lightbox Image Viewer',
+            'Admin Dashboard for Gallery Management',
+            'Cloud-Based Image Storage'
         ],
-
-        technologies: [
-            "Django",
-            "Python",
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "SQLite"
-        ],
-
-        workflow: [
-            "Photo Upload",
-            "Category Management",
-            "Gallery Rendering",
-            "User Interaction",
-            "Responsive Display"
-        ],
-
-        outcome: "Successfully built a fully functional photography portfolio that provides an engaging browsing experience while efficiently managing and presenting photographic collections.",
-
-        learnings: [
-            "Django Development",
-            "Responsive Design",
-            "Frontend Optimization",
-            "Media Management",
-            "UI/UX Design"
-        ],
-
-        github: "YOUR_PHOTOGRAPHY_GITHUB_LINK"
-
+        technologies: ['Flask', 'Python', 'Supabase', 'PostgreSQL', 'HTML', 'CSS', 'JavaScript', 'Vercel'],
+        workflow: ['Photo Upload', 'Category Management', 'Gallery Rendering', 'User Interaction', 'Responsive Display'],
+        outcome: 'Successfully built a fully functional photography portfolio that provides an engaging browsing experience while efficiently managing and presenting photographic collections.',
+        learnings: ['Full-Stack Web Development', 'Responsive Design', 'Frontend Optimization', 'Media Management', 'UI/UX Design'],
+        github: 'https://github.com/Hemachandra-P/photography-website_joy',
+        demo: 'https://photography-website-joy.vercel.app/'
     },
     geniAIQA: {
-
-        title: "ORVEN Geni AI QA System",
-
-        overview: "An enterprise AI Quality Assurance platform designed to streamline AI governance, model evaluation, Retrieval-Augmented Generation (RAG), and intelligent document interactions through a secure and scalable architecture.",
-
-        problem: "Organizations require a centralized platform to govern AI systems, evaluate model performance, manage AI assets, and securely interact with enterprise knowledge while ensuring responsible AI practices.",
-
-        solution: "Developed a full-stack AI QA platform that integrates AI governance, document-based RAG, semantic search, AI model evaluation, analytics dashboards, and secure authentication into a unified enterprise solution.",
-
+        title: 'ORVEN – Enterprise AI Validation Platform',
+        overview: 'An enterprise AI Quality Assurance platform designed to streamline AI governance, model evaluation, Retrieval-Augmented Generation (RAG), and intelligent document interactions through a secure and scalable architecture.',
+        problem: 'Organizations require a centralized platform to govern AI systems, evaluate model performance, manage AI assets, and securely interact with enterprise knowledge while ensuring responsible AI practices.',
+        solution: 'Developed a full-stack AI QA platform that integrates AI governance, document-based RAG, semantic search, AI model evaluation, analytics dashboards, and secure authentication into a unified enterprise solution.',
         features: [
-            "AI Governance Dashboard",
-            "AI Asset Management",
-            "Document Upload & Knowledge Base",
-            "RAG-Powered AI Chat",
-            "AI Model Evaluation",
-            "Analytics Dashboard",
-            "JWT Authentication",
-            "Semantic Search with pgvector",
-            "RESTful API Integration"
+            'AI Governance Dashboard',
+            'AI Asset Management',
+            'Document Upload & Knowledge Base',
+            'RAG-Powered AI Chat',
+            'AI Model Evaluation',
+            'Analytics Dashboard',
+            'JWT Authentication',
+            'Semantic Search with pgvector',
+            'RESTful API Integration'
         ],
-
-        technologies: [
-            "React",
-            "Tailwind CSS",
-            "FastAPI",
-            "Python",
-            "PostgreSQL",
-            "pgvector",
-            "OpenAI API",
-            "Large Language Models (LLMs)",
-            "Retrieval-Augmented Generation (RAG)",
-            "SQLAlchemy",
-            "JWT Authentication",
-            "Render",
-            "Vercel"
-        ],
-
-        workflow: [
-            "User Authentication",
-            "Document Upload",
-            "Embedding Generation",
-            "Vector Storage (pgvector)",
-            "Semantic Retrieval",
-            "AI Response Generation",
-            "Model Evaluation",
-            "Analytics & Governance"
-        ],
-
-        outcome: "Successfully built and deployed an enterprise AI Quality Assurance platform that combines AI governance, Retrieval-Augmented Generation (RAG), model evaluation, and analytics into a scalable cloud-based application.",
-
-        learnings: [
-            "Enterprise AI Architecture",
-            "Retrieval-Augmented Generation (RAG)",
-            "Vector Databases (pgvector)",
-            "FastAPI Backend Development",
-            "React & Tailwind CSS",
-            "JWT Authentication",
-            "Cloud Deployment",
-            "AI Governance & Evaluation"
-        ],
-
-        github: "https://github.com/Hemachandra-P/ORVEN-platform"
+        technologies: ['React', 'Tailwind CSS', 'FastAPI', 'Python', 'PostgreSQL', 'pgvector', 'Vite', 'LLMs', 'RAG'],
+        workflow: ['User Authentication', 'Document Upload', 'Embedding Generation', 'Vector Storage (pgvector)', 'Semantic Retrieval', 'AI Response Generation', 'Model Evaluation', 'Analytics & Governance'],
+        outcome: 'Successfully built and deployed an enterprise AI Quality Assurance platform that combines AI governance, Retrieval-Augmented Generation (RAG), model evaluation, and analytics into a scalable cloud-based application.',
+        learnings: ['Enterprise AI Architecture', 'Retrieval-Augmented Generation (RAG)', 'Vector Databases (pgvector)', 'FastAPI Backend Development', 'React & Tailwind CSS', 'JWT Authentication', 'Cloud Deployment', 'AI Governance & Evaluation'],
+        github: 'https://github.com/Hemachandra-P/ORVEN-platform',
+        demo: 'https://orven-platform.vercel.app/'
     }
-
 };
 
-function openProject(project) {
+function openProject(key) {
+    const p = projects[key];
+    if (!p) return;
 
-    const p = projects[project];
+    const demoBtn = p.demo
+        ? `<a class="project-link secondary" href="${p.demo}" target="_blank" rel="noopener noreferrer"><i class="fas fa-up-right-from-square"></i> Live Demo</a>`
+        : '';
 
-    document.getElementById("modalContent").innerHTML = `
-
-        <h2>${p.title}</h2>
-
+    document.getElementById('modalContent').innerHTML = `
+        <h2 id="modalProjectTitle">${p.title}</h2>
         <div class="modal-section">
-            <h3>📖 Overview</h3>
+            <h3>Overview</h3>
             <p>${p.overview}</p>
         </div>
-
         <div class="modal-section">
-            <h3>🎯 Problem Statement</h3>
+            <h3>Problem Statement</h3>
             <p>${p.problem}</p>
         </div>
-
         <div class="modal-section">
-            <h3>💡 Solution</h3>
+            <h3>Solution</h3>
             <p>${p.solution}</p>
         </div>
-
         <div class="modal-section">
-            <h3>✨ Key Features</h3>
-            <ul>
-                ${p.features.map(feature => `<li>${feature}</li>`).join("")}
-            </ul>
+            <h3>Key Features</h3>
+            <ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
         </div>
-
         <div class="modal-section">
-            <h3>🛠 Technologies Used</h3>
-            <p>${p.technologies.join(" • ")}</p>
+            <h3>Technologies Used</h3>
+            <p>${p.technologies.join(' &bull; ')}</p>
         </div>
-
         <div class="modal-section">
-            <h3>⚙ Workflow</h3>
-            <ul>
-                ${p.workflow.map(step => `<li>${step}</li>`).join("")}
-            </ul>
+            <h3>Workflow</h3>
+            <ul>${p.workflow.map(w => `<li>${w}</li>`).join('')}</ul>
         </div>
-
         <div class="modal-section">
-            <h3>🎯 Project Outcome</h3>
+            <h3>Project Outcome</h3>
             <p>${p.outcome}</p>
         </div>
-
         <div class="modal-section">
-            <h3>📚 Key Learnings</h3>
-            <ul>
-                ${p.learnings.map(item => `<li>${item}</li>`).join("")}
-            </ul>
+            <h3>Key Learnings</h3>
+            <ul>${p.learnings.map(l => `<li>${l}</li>`).join('')}</ul>
         </div>
-
-        <div class="modal-section">
-            <a class="project-link"
-               href="${p.github}"
-               target="_blank">
-
-                <i class="fab fa-github"></i>
-                Project Link
-
+        <div class="modal-actions">
+            <a class="project-link" href="${p.github}" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> GitHub Repository
             </a>
+            ${demoBtn}
         </div>
-
     `;
 
-    document
-        .getElementById("projectModal")
-        .classList
-        .add("active");
-
+    document.getElementById('projectModal')?.classList.add('active');
+    document.body.style.overflow = 'hidden';
 }
 
 function closeProject() {
-
-    document
-        .getElementById("projectModal")
-        .classList
-        .remove("active");
-
+    document.getElementById('projectModal')?.classList.remove('active');
+    document.body.style.overflow = '';
 }
 
-window.onclick = function (e) {
-
-    const modal = document.getElementById("projectModal");
-
-    if (e.target === modal) {
-
-        closeProject();
-
-    }
-
-}
-
-document.addEventListener("keydown", function (e) {
-
-    if (e.key === "Escape") {
-
-        closeProject();
-
-    }
-
-});
+/* ==========================================================================
+   10. CERTIFICATE MODAL
+   ========================================================================== */
 function openCertificate(file, title) {
+    const viewer = document.getElementById('certificateViewer');
+    const titleEl = document.getElementById('certificateTitle');
+    if (!viewer || !titleEl) return;
 
-    const viewer = document.getElementById("certificateViewer");
+    titleEl.textContent = title;
+    viewer.innerHTML = '';
 
-    document.getElementById("certificateTitle").textContent = title;
+    if (file.toLowerCase().endsWith('.pdf')) {
+        const actions = document.createElement('div');
+        actions.className = 'cert-actions-bar';
+        actions.innerHTML = `
+            <a class="project-link" href="${file}" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-up-right-from-square"></i> Open PDF in New Tab
+            </a>
+            <a class="project-link secondary" href="${file}" download>
+                <i class="fas fa-download"></i> Download Certificate
+            </a>
+        `;
+        viewer.appendChild(actions);
 
-    viewer.innerHTML = "";
-
-    if (file.toLowerCase().endsWith(".pdf")) {
-
-        const iframe = document.createElement("iframe");
-
-        iframe.src = file;
+        const iframe = document.createElement('iframe');
+        iframe.src = `${file}#view=FitH`;
         iframe.title = title;
-
-        iframe.style.width = "100%";
-        iframe.style.height = "75vh";
-        iframe.style.border = "none";
-        iframe.style.borderRadius = "10px";
-        iframe.style.background = "#ffffff";
-
+        iframe.style.width = '100%';
+        iframe.style.height = '65vh';
+        iframe.style.border = 'none';
+        iframe.style.borderRadius = '10px';
+        iframe.style.background = '#ffffff';
         viewer.appendChild(iframe);
-
     } else {
-
-        const img = document.createElement("img");
-
+        const img = document.createElement('img');
         img.src = file;
         img.alt = title;
-
-        img.style.maxWidth = "100%";
-        img.style.maxHeight = "75vh";
-        img.style.width = "auto";
-        img.style.height = "auto";
-        img.style.display = "block";
-        img.style.margin = "0 auto";
-        img.style.borderRadius = "10px";
-
+        img.style.maxWidth = '100%';
+        img.style.maxHeight = '72vh';
+        img.style.margin = '0 auto';
+        img.style.borderRadius = '10px';
         viewer.appendChild(img);
     }
 
-    document.getElementById("certificateModal")
-        .classList.add("active");
+    document.getElementById('certificateModal')?.classList.add('active');
+    document.body.style.overflow = 'hidden';
 }
 
 function closeCertificate() {
-
-    document.getElementById("certificateModal")
-        .classList.remove("active");
-
+    const modal = document.getElementById('certificateModal');
+    const viewer = document.getElementById('certificateViewer');
+    modal?.classList.remove('active');
+    if (viewer) viewer.innerHTML = '';
+    document.body.style.overflow = '';
 }
 
-window.addEventListener("click", function (e) {
-
-    const modal = document.getElementById("certificateModal");
-
-    if (e.target === modal) {
-
-        closeCertificate();
-
-    }
-
+// Close modals on backdrop click or Escape key
+document.getElementById('projectModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'projectModal') closeProject();
 });
-/*==========================================
-      PROJECT CARD SPOTLIGHT EFFECT
-==========================================*/
-
-const projectCards = document.querySelectorAll(".project-card");
-
-projectCards.forEach(card => {
-
-    card.addEventListener("mousemove", (e) => {
-
-        const rect = card.getBoundingClientRect();
-
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        card.style.setProperty("--x", `${x}px`);
-        card.style.setProperty("--y", `${y}px`);
-
-    });
-
-    card.addEventListener("mouseleave", () => {
-
-        card.style.setProperty("--x", "50%");
-        card.style.setProperty("--y", "50%");
-
-    });
-
+document.getElementById('certificateModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'certificateModal') closeCertificate();
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeProject();
+        closeCertificate();
+        closeMobileMenu();
+    }
 });

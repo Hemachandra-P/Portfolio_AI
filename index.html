@@ -1,33 +1,30 @@
-<!-- This code was created by Venkata Hemachandra Perigisetty. -->
+<!-- Venkata Hemachandra Perigisetty — Next-Generation Futuristic Portfolio -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Venkata Hemachandra Perigisetty — Technology & Management</title>
+    <title>Venkata Hemachandra Perigisetty // Futuristic Technology Portfolio</title>
 
-    <!-- Open Graph / Social Meta -->
+    <!-- Meta & Social -->
     <meta property="og:title" content="Venkata Hemachandra Perigisetty | Technology & Management Portfolio">
     <meta property="og:description" content="Portfolio showcasing technology, AI governance, business operations, product coordination, research, and project initiatives.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hemachandra-portfolio.vercel.app">
     <meta property="og:image" content="https://hemachandra-portfolio.vercel.app/assets/images/preview.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Venkata Hemachandra Perigisetty | Technology & Management Portfolio">
-    <meta name="twitter:description" content="Portfolio showcasing technology, AI governance, business operations, product coordination, research, and project initiatives.">
-    <meta name="twitter:image" content="https://hemachandra-portfolio.vercel.app/assets/images/preview.png">
-    <meta name="theme-color" content="#0B0D12">
+    <meta name="theme-color" content="#080B12">
     <meta name="author" content="Venkata Hemachandra Perigisetty">
-    <meta name="keywords" content="Hemachandra, Technology Management, Business Operations, Product Coordination, Operations & Technology, Project Management, Business Development, Python, Portfolio">
+    <meta name="keywords" content="Hemachandra, Technology Management, Business Operations, Product Coordination, AI Governance, Python, Portfolio">
     <meta name="description" content="Portfolio of Venkata Hemachandra Perigisetty, showcasing technology, AI governance, business operations, product coordination, research, and project initiatives.">
 
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
 
-    <!-- Fonts: Syne (Display), Inter (Body), JetBrains Mono (Technical) -->
+    <!-- Fonts: Orbitron (Futuristic HUD), Syne (Display), Inter (Body), JetBrains Mono (Telemetry/Code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -37,54 +34,82 @@
 </head>
 
 <body>
-    <!-- ================= SCROLL PROGRESS & CURSOR ================= -->
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <!-- ================= SVG LIQUID DISPLACEMENT FILTER (FX A) ================= -->
+    <svg class="svg-defs" aria-hidden="true">
+        <defs>
+            <filter id="liquidDistort">
+                <feTurbulence id="liquidTurbulence" type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="2" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" id="liquidDisplacement" />
+            </filter>
+        </defs>
+    </svg>
 
-    <!-- ================= CINEMATIC PRELOADER ================= -->
-    <div id="preloader" class="preloader" aria-label="Loading portfolio">
-        <div class="preloader-inner">
-            <div class="preloader-top">
-                <span class="preloader-tag">PORTFOLIO // 2026</span>
-                <span class="preloader-status"><i class="status-pulse"></i> SYSTEM READY</span>
+    <!-- ================= 3D WEBGL FLYTHROUGH BACKGROUND (FX B) ================= -->
+    <canvas id="webglStage" class="webgl-stage" aria-hidden="true"></canvas>
+    <div class="hud-grid-bg" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ================= SELECTIVE HYPERSPACE TUNNEL OVERLAY (FX D) ================= -->
+    <div id="hyperspaceOverlay" class="hyperspace-overlay" aria-hidden="true">
+        <canvas id="hyperspaceCanvas"></canvas>
+        <div class="hyperspace-hud">
+            <span class="mono-tag">WARP DRIVE // ENGAGED</span>
+            <strong id="hyperspaceTargetLabel">TRANSITIONING SECTOR...</strong>
+        </div>
+    </div>
+
+    <!-- ================= LIQUID CURSOR REVEAL (FX A) ================= -->
+    <div class="liquid-cursor" id="liquidCursor" aria-hidden="true">
+        <div class="liquid-blob"></div>
+        <div class="liquid-ring"></div>
+        <div class="liquid-core"></div>
+    </div>
+    <div class="ripple-layer" id="rippleLayer" aria-hidden="true"></div>
+
+    <!-- ================= COMMAND PRELOADER ================= -->
+    <div id="preloader" class="preloader" aria-label="Initializing portfolio system">
+        <div class="preloader-frame">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="preloader-header">
+                <span class="mono-tag">SYS // NEURAL_PORTFOLIO_V2.6</span>
+                <span class="status-online"><i class="pulse-dot"></i> CORE ACTIVE</span>
             </div>
-            <div class="preloader-brand">
-                <span class="preloader-name" id="preloaderName">HEMACHANDRA</span>
-                <span class="preloader-role">TECHNOLOGY &bull; OPERATIONS &bull; AI GOVERNANCE</span>
+            <div class="preloader-center">
+                <div class="preloader-title">HEMACHANDRA</div>
+                <div class="preloader-sub">AI GOVERNANCE &bull; OPERATIONS &bull; TECHNOLOGY</div>
             </div>
-            <div class="preloader-bottom">
-                <div class="preloader-bar-wrap">
-                    <div class="preloader-bar" id="preloaderBar"></div>
+            <div class="preloader-footer">
+                <div class="preloader-track">
+                    <div class="preloader-fill" id="preloaderBar"></div>
                 </div>
-                <div class="preloader-meta">
-                    <span id="preloaderText">Initializing experience...</span>
-                    <span class="preloader-percent" id="preloaderPercent">00%</span>
+                <div class="preloader-telemetry">
+                    <span id="preloaderStatus">Mounting WebGL &amp; HUD modules...</span>
+                    <span id="preloaderPercent">00%</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ================= NAVIGATION ================= -->
-    <header class="site-header" id="mainNav">
-        <div class="nav-shell">
-            <a href="#home" class="brand-logo" aria-label="Hemachandra Home">
-                <span class="brand-mark">VH</span>
-                <span class="brand-text">Hemachandra</span>
+    <!-- ================= NAVIGATION HUD ================= -->
+    <header class="hud-header" id="mainNav">
+        <div class="hud-nav-shell">
+            <a href="#home" class="hud-brand" aria-label="Hemachandra Home">
+                <span class="brand-hex">VH</span>
+                <span class="brand-wordmark">HEMACHANDRA<small>// 2026</small></span>
             </a>
 
-            <nav class="desktop-nav" aria-label="Primary navigation">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#research" class="nav-link">Research</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#Certifications" class="nav-link">Certificates</a>
-                <a href="#Contact" class="nav-link nav-cta">Connect</a>
+            <nav class="hud-desktop-nav" aria-label="Primary navigation">
+                <a href="#home" class="hud-link active" data-warp="HERO // IDENTITY">Identity</a>
+                <a href="#about" class="hud-link" data-warp="SECTOR 01 // ABOUT">About</a>
+                <a href="#experience" class="hud-link" data-warp="SECTOR 02 // TIMELINE">Timeline</a>
+                <a href="#projects" class="hud-link" data-warp="SECTOR 03 // PROJECTS">Projects</a>
+                <a href="#research" class="hud-link" data-warp="SECTOR 04 // RESEARCH">Research</a>
+                <a href="#skills" class="hud-link" data-warp="SECTOR 05 // SKILLS">Skills</a>
+                <a href="#Certifications" class="hud-link" data-warp="SECTOR 06 // CREDENTIALS">Certificates</a>
+                <a href="#Contact" class="hud-link hud-cta" data-warp="SECTOR 07 // CONNECT">Connect</a>
             </nav>
 
-            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false">
                 <span></span>
                 <span></span>
             </button>
@@ -94,176 +119,173 @@
     <!-- Mobile Drawer -->
     <div class="mobile-overlay" id="mobileOverlay"></div>
     <aside class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-        <div class="mobile-nav-header">
-            <span class="mono-label">NAVIGATION</span>
+        <div class="mobile-nav-head">
+            <span class="mono-tag">NAV // SECTORS</span>
             <button class="mobile-close" id="mobileCloseBtn" aria-label="Close navigation menu">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <div class="mobile-nav-links">
-            <a href="#home" class="mobile-link"><span>01</span> Home</a>
-            <a href="#about" class="mobile-link"><span>02</span> About</a>
-            <a href="#experience" class="mobile-link"><span>03</span> Experience &amp; Education</a>
-            <a href="#projects" class="mobile-link"><span>04</span> Projects</a>
-            <a href="#research" class="mobile-link"><span>05</span> Research</a>
-            <a href="#skills" class="mobile-link"><span>06</span> Skills</a>
-            <a href="#Certifications" class="mobile-link"><span>07</span> Certificates</a>
-            <a href="#Contact" class="mobile-link"><span>08</span> Contact Me</a>
+        <div class="mobile-nav-list">
+            <a href="#home" class="mobile-link"><span>00</span> Digital Identity</a>
+            <a href="#about" class="mobile-link"><span>01</span> About Me</a>
+            <a href="#experience" class="mobile-link"><span>02</span> Experience &amp; Education</a>
+            <a href="#projects" class="mobile-link"><span>03</span> Projects (07)</a>
+            <a href="#research" class="mobile-link"><span>04</span> Research &amp; ICICST</a>
+            <a href="#skills" class="mobile-link"><span>05</span> Skills Matrix</a>
+            <a href="#Certifications" class="mobile-link"><span>06</span> 3D Certificates</a>
+            <a href="#Contact" class="mobile-link"><span>07</span> Contact &amp; Resume</a>
         </div>
-        <div class="mobile-nav-footer">
-            <a href="assets/resume/New_resume_july_AI.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary full-width">
+        <div class="mobile-nav-foot">
+            <a href="assets/resume/New_resume_july_AI.pdf" target="_blank" rel="noopener noreferrer" class="hud-btn-primary full-width">
                 <i class="fas fa-download"></i> Download Resume
             </a>
         </div>
     </aside>
 
     <main>
-        <!-- ================= 01. HERO SECTION (DARK) ================= -->
-        <section id="home" class="hero-section theme-dark">
-            <canvas id="heroParticles" class="hero-canvas" aria-hidden="true"></canvas>
-            <div class="hero-ambient" aria-hidden="true">
-                <div class="glow-orb orb-violet"></div>
-                <div class="glow-orb orb-cyan"></div>
-                <div class="grid-overlay"></div>
-            </div>
+        <!-- ================= 00. HERO / DIGITAL IDENTITY (AGENTIC BUILD) ================= -->
+        <section id="home" class="hero-section flythrough-section agentic-section" data-agent-section="identity">
+            <div class="container hero-container agentic-stage" id="identityStage">
+                <div class="agent-cursor" id="identityAgentCursor" aria-hidden="true">
+                    <i class="fas fa-location-arrow"></i>
+                    <span>AI_AGENT // IDENTITY</span>
+                </div>
 
-            <div class="container hero-container">
-                <div class="hero-layout">
-                    <!-- Left / Editorial Content -->
-                    <div class="hero-main">
-                        <div class="hero-eyebrow hero-anim">
-                            <span class="live-dot"></span>
+                <div class="hero-grid">
+                    <!-- Left: Identity & Telemetry -->
+                    <div class="hero-content">
+                        <div class="hud-pill hero-anim agent-step" data-agent-step="identity-pill">
+                            <span class="pulse-dot"></span>
                             <span>ZYTRA TECH SOLUTIONS &mdash; OPERATIONS &amp; TECHNOLOGY</span>
                         </div>
 
-                        <h1 class="hero-title hero-anim">
-                            <span class="title-greeting">Hello, I&rsquo;m</span>
-                            <span class="title-name">Venkata Hemachandra<br>Perigisetty</span>
+                        <h1 class="hero-name hero-anim agent-step" data-agent-step="identity-name">
+                            <span class="name-kicker">HELLO, I&rsquo;M</span>
+                            <span class="name-main" data-text="VENKATA HEMACHANDRA PERIGISETTY">Venkata Hemachandra<br>Perigisetty</span>
                         </h1>
 
-                        <div class="hero-role-bar hero-anim">
-                            <span class="role-prefix">FOCUS //</span>
-                            <span class="role-dynamic" id="typing">Technology &amp; Management Professional</span>
-                            <span class="role-cursor" aria-hidden="true"></span>
+                        <div class="hero-role-console hero-anim agent-step" data-agent-step="identity-role">
+                            <span class="console-prompt">&gt;_</span>
+                            <span id="typing" class="console-value">Technology &amp; Management Professional</span>
+                            <span class="console-caret" aria-hidden="true"></span>
                         </div>
 
-                        <p class="hero-bio hero-anim">
+                        <p class="hero-summary hero-anim agent-step" data-agent-step="identity-bio">
                             Technology and operations professional with a Computer Science background, working across AI governance, business operations, product coordination, research, and project execution at Zytra Tech Solutions. I enjoy connecting technology with business needs, improving processes, coordinating teams, and contributing to practical digital initiatives.
                         </p>
 
-                        <div class="hero-actions hero-anim">
-                            <a href="#projects" class="btn-primary magnetic">
-                                <span>Explore My Work</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                            <a href="assets/resume/New_resume_july_AI.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic">
+                        <div class="hero-cta-row hero-anim agent-step" data-agent-step="identity-cta">
+                            <button type="button" class="hud-btn-primary magnetic" id="warpToProjectsBtn">
+                                <i class="fas fa-bolt"></i>
+                                <span>Warp to Projects</span>
+                            </button>
+                            <a href="assets/resume/New_resume_july_AI.pdf" target="_blank" rel="noopener noreferrer" class="hud-btn-outline magnetic">
                                 <i class="fas fa-file-pdf"></i>
                                 <span>Download Resume</span>
                             </a>
                         </div>
 
-                        <div class="hero-quick-links hero-anim">
-                            <a href="https://github.com/Hemachandra-P" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <div class="hero-telemetry-bar hero-anim agent-step" data-agent-step="identity-links">
+                            <a href="https://github.com/Hemachandra-P" target="_blank" rel="noopener noreferrer" class="telemetry-chip">
                                 <i class="fab fa-github"></i> GitHub
                             </a>
-                            <a href="https://www.linkedin.com/in/hemachandra-venk/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <a href="https://www.linkedin.com/in/hemachandra-venk/" target="_blank" rel="noopener noreferrer" class="telemetry-chip">
                                 <i class="fab fa-linkedin-in"></i> LinkedIn
                             </a>
-                            <a href="mailto:hemachandrajoy176@gmail.com" aria-label="Email">
+                            <a href="mailto:hemachandrajoy176@gmail.com" class="telemetry-chip">
                                 <i class="fas fa-envelope"></i> Email
                             </a>
-                            <span class="location-pill">
+                            <span class="telemetry-chip static">
                                 <i class="fas fa-map-marker-alt"></i> Vijayawada, India
                             </span>
                         </div>
                     </div>
 
-                    <!-- Right / Asymmetrical Visual Portrait Frame -->
-                    <div class="hero-visual hero-anim">
-                        <div class="portrait-frame">
-                            <div class="portrait-glow" aria-hidden="true"></div>
-                            <div class="portrait-img-wrap">
-                                <img src="assets/images/my_photo_new_professional3.png" alt="Venkata Hemachandra Perigisetty">
+                    <!-- Right: Holographic Particle Disintegration Portrait (FX C + Agentic Grab/Drop) -->
+                    <div class="hero-holo-col hero-anim">
+                        <div class="holo-frame" id="identityHoloFrame">
+                            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                            <div class="holo-topbar">
+                                <span class="mono-xs" id="identityBuildStatus">BIOMETRIC // HOLO_RENDER</span>
+                                <button type="button" class="holo-toggle-btn" id="disintegrateBtn" title="Trigger Particle Disintegration">
+                                    <i class="fas fa-atom"></i> <span>Disintegrate</span>
+                                </button>
                             </div>
-                            <div class="portrait-meta-grid">
-                                <div class="portrait-badge">
-                                    <span class="mono-xs">CURRENT ROLE</span>
-                                    <strong>Zytra Tech Solutions Pvt. Ltd.</strong>
-                                    <small>Management Trainee &mdash; Operations &amp; Tech</small>
+
+                            <div class="holo-viewport" id="holoViewport">
+                                <img src="assets/images/my_photo_new_professional3.png" alt="Venkata Hemachandra Perigisetty" id="heroPortraitImg" class="holo-portrait-img">
+                                <canvas id="particlePortraitCanvas" class="particle-portrait-canvas" aria-hidden="true"></canvas>
+                                <div class="holo-scanline" id="identityScanline" aria-hidden="true"></div>
+                            </div>
+
+                            <div class="holo-data-strip">
+                                <div class="holo-stat agent-step" id="identityRoleCard">
+                                    <span class="mono-xs">ROLE</span>
+                                    <strong>Zytra Tech Solutions</strong>
+                                    <small>Management Trainee &ndash; Ops &amp; Tech</small>
                                 </div>
-                                <div class="portrait-badge">
-                                    <span class="mono-xs">ACADEMIC</span>
+                                <div class="holo-stat agent-step" id="identityEduCard">
+                                    <span class="mono-xs">DEGREE</span>
                                     <strong>B.Tech CSE &bull; 8.39 CGPA</strong>
-                                    <small>SRM Institute of Science &amp; Technology (2026)</small>
+                                    <small>SRM IST (Graduated 2026)</small>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
-                    <span class="scroll-line"></span>
-                    <span class="scroll-text">SCROLL TO EXPLORE</span>
+                <a href="#about" class="hero-scroll-cue" aria-label="Scroll to About section">
+                    <span class="cue-arrows"><i class="fas fa-chevron-down"></i></span>
+                    <span>SCROLL TO INITIALIZE FLYTHROUGH</span>
                 </a>
             </div>
         </section>
 
-        <!-- ================= 02. ABOUT ME SECTION (LIGHT EDITORIAL) ================= -->
-        <section id="about" class="about-section theme-light">
+        <!-- ================= 01. ABOUT ME ================= -->
+        <section id="about" class="hud-section flythrough-section">
             <div class="container">
-                <div class="section-header light-header reveal-block">
-                    <div class="section-index-row">
-                        <span class="section-num">01</span>
-                        <span class="section-tag">ABOUT ME</span>
-                    </div>
-                    <h2 class="section-title">Bridging Computer Science,<br>Operations &amp; Strategy.</h2>
-                    <p class="section-lead">
-                        A combination of computer science education, technology experience, and hands-on exposure to business and startup operations.
-                    </p>
+                <div class="section-hud-head reveal-hud">
+                    <div class="hud-index"><span>SECTOR 01</span><em>// IDENTITY MATRIX</em></div>
+                    <h2>About Me</h2>
+                    <p>A combination of computer science education, technology experience, and hands-on exposure to business and startup operations.</p>
                 </div>
 
-                <div class="about-editorial-grid">
-                    <article class="editorial-pillar reveal-card">
-                        <div class="pillar-top">
-                            <span class="pillar-num">01 / EDUCATION</span>
-                            <div class="pillar-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="hud-three-grid">
+                    <article class="hud-panel reveal-card liquid-target">
+                        <div class="panel-head">
+                            <span class="mono-xs">MODULE 01 // EDUCATION</span>
+                            <div class="panel-icon"><i class="fas fa-graduation-cap"></i></div>
                         </div>
                         <h3>B.Tech in Computer Science &amp; Engineering</h3>
-                        <p>
-                            Graduated from SRM Institute of Science and Technology with an 8.39 CGPA. My computer science education built a foundation in software, data, and AI, which I now apply alongside business operations and product-focused work.
-                        </p>
-                        <div class="pillar-meta">
-                            <span class="status-dot emerald"></span>
+                        <p>Graduated from SRM Institute of Science and Technology with an 8.39 CGPA. My computer science education built a foundation in software, data, and AI, which I now apply alongside business operations and product-focused work.</p>
+                        <div class="panel-foot">
+                            <span class="dot-emerald"></span>
                             <span>Status: <strong>Graduated &mdash; 2026</strong></span>
                         </div>
                     </article>
 
-                    <article class="editorial-pillar reveal-card">
-                        <div class="pillar-top">
-                            <span class="pillar-num">02 / EXPERIENCE</span>
-                            <div class="pillar-icon"><i class="fas fa-laptop-code"></i></div>
+                    <article class="hud-panel reveal-card liquid-target">
+                        <div class="panel-head">
+                            <span class="mono-xs">MODULE 02 // EXPERIENCE</span>
+                            <div class="panel-icon"><i class="fas fa-laptop-code"></i></div>
                         </div>
                         <h3>Management Trainee &ndash; Operations &amp; Technology</h3>
-                        <p>
-                            At Zytra Tech Solutions Pvt. Ltd., I contribute to technology initiatives and cross-functional business operations, including AI governance research, portal testing and enhancements, project coordination, business development support, documentation, and organizational initiatives.
-                        </p>
-                        <div class="pillar-meta">
-                            <span class="status-dot violet"></span>
+                        <p>At Zytra Tech Solutions Pvt. Ltd., I contribute to technology initiatives and cross-functional business operations, including AI governance research, portal testing and enhancements, project coordination, business development support, documentation, and organizational initiatives.</p>
+                        <div class="panel-foot">
+                            <span class="dot-cyan"></span>
                             <span>Focus Areas: <strong>Technology &amp; Business Operations</strong></span>
                         </div>
                     </article>
 
-                    <article class="editorial-pillar reveal-card">
-                        <div class="pillar-top">
-                            <span class="pillar-num">03 / VISION</span>
-                            <div class="pillar-icon"><i class="fas fa-rocket"></i></div>
+                    <article class="hud-panel reveal-card liquid-target">
+                        <div class="panel-head">
+                            <span class="mono-xs">MODULE 03 // VISION</span>
+                            <div class="panel-icon"><i class="fas fa-rocket"></i></div>
                         </div>
                         <h3>Career Vision</h3>
-                        <p>
-                            My goal is to grow at the intersection of technology and management&mdash;contributing to product development, business strategy, operational improvement, and responsible technology adoption while helping teams turn ideas into useful solutions.
-                        </p>
-                        <div class="pillar-meta">
-                            <span class="status-dot cyan"></span>
+                        <p>My goal is to grow at the intersection of technology and management&mdash;contributing to product development, business strategy, operational improvement, and responsible technology adoption while helping teams turn ideas into useful solutions.</p>
+                        <div class="panel-foot">
+                            <span class="dot-violet"></span>
                             <span>Status: <strong>Continuous Learning</strong></span>
                         </div>
                     </article>
@@ -271,76 +293,61 @@
             </div>
         </section>
 
-        <!-- ================= 03. EXPERIENCE & EDUCATION TIMELINE (DARK) ================= -->
-        <section id="experience" class="timeline-section theme-dark">
+        <!-- ================= 02. EXPERIENCE & EDUCATION TIMELINE ================= -->
+        <section id="experience" class="hud-section flythrough-section">
             <div class="container">
-                <div class="section-header dark-header reveal-block">
-                    <div class="section-index-row">
-                        <span class="section-num">02</span>
-                        <span class="section-tag">EXPERIENCE &amp; JOURNEY</span>
-                    </div>
-                    <h2 class="section-title">Academic &amp; Professional<br>Timeline.</h2>
-                    <p class="section-lead">
-                        A timeline of my academic journey and professional experience across technology and business operations.
-                    </p>
+                <div class="section-hud-head reveal-hud">
+                    <div class="hud-index"><span>SECTOR 02</span><em>// CHRONOLOGY</em></div>
+                    <h2>Experience &amp; Education</h2>
+                    <p>A timeline of my academic journey and professional experience across technology and business operations.</p>
                 </div>
 
-                <div class="timeline-wrapper">
-                    <div class="timeline-spine" aria-hidden="true">
-                        <div class="timeline-spine-fill" id="timelineProgress"></div>
+                <div class="hud-timeline">
+                    <div class="timeline-rail" aria-hidden="true">
+                        <div class="timeline-beam" id="timelineBeam"></div>
                     </div>
 
-                    <div class="timeline-list">
-                        <div class="timeline-entry reveal-timeline" data-kind="academic">
-                            <div class="timeline-marker">
-                                <span class="year-badge">2020</span>
-                            </div>
-                            <div class="timeline-card">
-                                <span class="entry-type">ACADEMIC MILESTONE</span>
+                    <div class="timeline-nodes">
+                        <div class="timeline-node reveal-timeline">
+                            <div class="node-year">2020</div>
+                            <div class="node-card">
+                                <span class="mono-xs">ACADEMIC FOUNDATION</span>
                                 <h3>Secondary School (10th Grade)</h3>
                                 <p>Successfully completed my Secondary School education, building a strong academic foundation and developing an interest in technology and computer science.</p>
                             </div>
                         </div>
 
-                        <div class="timeline-entry reveal-timeline" data-kind="academic">
-                            <div class="timeline-marker">
-                                <span class="year-badge">2022</span>
-                            </div>
-                            <div class="timeline-card">
-                                <span class="entry-type">ACADEMIC MILESTONE</span>
+                        <div class="timeline-node reveal-timeline">
+                            <div class="node-year">2022</div>
+                            <div class="node-card">
+                                <span class="mono-xs">ACADEMIC MILESTONE</span>
                                 <h3>Higher Secondary (12th Grade)</h3>
                                 <p>Completed Higher Secondary education and began my journey toward a career in Computer Science by pursuing a B.Tech in Computer Science &amp; Engineering.</p>
                             </div>
                         </div>
 
-                        <div class="timeline-entry reveal-timeline" data-kind="academic">
-                            <div class="timeline-marker">
-                                <span class="year-badge">2022</span>
-                            </div>
-                            <div class="timeline-card">
-                                <span class="entry-type">UNIVERSITY DEGREE</span>
+                        <div class="timeline-node reveal-timeline">
+                            <div class="node-year">2022</div>
+                            <div class="node-card">
+                                <span class="mono-xs">UNIVERSITY DEGREE</span>
                                 <h3>Started B.Tech in Computer Science Engineering</h3>
                                 <p>Joined SRM Institute of Science and Technology to pursue a Bachelor&rsquo;s degree in Computer Science Engineering, maintaining a <strong>CGPA of 8.39</strong> while gaining knowledge in programming, software development, databases, and core computer science concepts.</p>
                             </div>
                         </div>
 
-                        <div class="timeline-entry reveal-timeline" data-kind="professional">
-                            <div class="timeline-marker">
-                                <span class="year-badge accent-badge">2026</span>
-                            </div>
-                            <div class="timeline-card featured-entry">
-                                <span class="entry-type pro">PROFESSIONAL ROLE</span>
+                        <div class="timeline-node reveal-timeline featured-node">
+                            <div class="node-year cyan-year">2026</div>
+                            <div class="node-card">
+                                <span class="mono-xs cyan">PROFESSIONAL ROLE // ZYTRA TECH SOLUTIONS</span>
                                 <h3>Management Trainee &ndash; Operations &amp; Technology</h3>
                                 <p>Working across technology and business operations at Zytra Tech Solutions, supporting AI governance research, portal improvements and validation, project coordination, business initiatives, documentation, and external collaborations.</p>
                             </div>
                         </div>
 
-                        <div class="timeline-entry reveal-timeline" data-kind="ongoing">
-                            <div class="timeline-marker">
-                                <span class="year-badge">Present</span>
-                            </div>
-                            <div class="timeline-card">
-                                <span class="entry-type">ONGOING GROWTH</span>
+                        <div class="timeline-node reveal-timeline">
+                            <div class="node-year">Present</div>
+                            <div class="node-card">
+                                <span class="mono-xs">ONGOING EVOLUTION</span>
                                 <h3>Continuous Learning</h3>
                                 <p>Continuously developing skills in technology management, AI governance, business operations, product coordination, project execution, and emerging technologies through practical work and research.</p>
                             </div>
@@ -350,421 +357,270 @@
             </div>
         </section>
 
-        <!-- ================= 04. PROJECTS SHOWCASE (LIGHT EDITORIAL) ================= -->
-        <section id="projects" class="projects-section theme-light">
-            <div class="container">
-                <div class="section-header light-header reveal-block">
-                    <div class="section-index-row">
-                        <span class="section-num">03</span>
-                        <span class="section-tag">SELECTED WORK (07)</span>
-                    </div>
-                    <h2 class="section-title">Technology Projects &amp;<br>Digital Initiatives.</h2>
-                    <p class="section-lead">
-                        A selection of technology projects, research work, and digital initiatives demonstrating how I approach problem-solving, product development, and practical implementation.
-                    </p>
+        <!-- ================= 03. TECHNOLOGY PROJECTS + MULTI-AGENT BUILD (ALL 7) ================= -->
+        <section id="projects" class="hud-section flythrough-section agentic-section" data-agent-section="projects">
+            <div class="container agentic-stage" id="projectsStage">
+                <!-- 4 Independent Multi-Agent Cursors -->
+                <div class="agent-cursor agent-structure" id="agentStructureCursor" aria-hidden="true">
+                    <i class="fas fa-vector-square"></i>
+                    <span>01 // STRUCTURE</span>
+                </div>
+                <div class="agent-cursor agent-content" id="agentContentCursor" aria-hidden="true">
+                    <i class="fas fa-align-left"></i>
+                    <span>02 // CONTENT</span>
+                </div>
+                <div class="agent-cursor agent-visual" id="agentVisualCursor" aria-hidden="true">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    <span>03 // VISUAL</span>
+                </div>
+                <div class="agent-cursor agent-interact" id="agentInteractCursor" aria-hidden="true">
+                    <i class="fas fa-plug"></i>
+                    <span>04 // INTERACT</span>
                 </div>
 
-                <div class="projects-editorial-list">
+                <div class="section-hud-head reveal-hud">
+                    <div class="hud-index"><span>SECTOR 03</span><em>// DEPLOYED SYSTEMS (07)</em></div>
+                    <h2>Projects</h2>
+                    <p>A selection of technology projects, research work, and digital initiatives demonstrating how I approach problem-solving, product development, and practical implementation.</p>
+                </div>
 
-                    <!-- PROJECT 01: ORVEN Enterprise AI Validation Platform -->
-                    <article class="project-showcase-card reveal-card" data-video="assets/videos/AI_animation.mp4">
-                        <div class="project-media-col">
-                            <div class="media-chrome">
-                                <div class="chrome-bar">
-                                    <div class="chrome-dots"><span></span><span></span><span></span></div>
-                                    <span class="chrome-url">geni-ai-qa.vercel.app</span>
-                                    <span class="chrome-status live">LIVE</span>
-                                </div>
-                                <div class="chrome-stage">
-                                    <div class="digital-preview qa-preview">
-                                        <div class="digital-grid"></div>
-                                        <div class="qa-topline"><span class="qa-dot"></span><span>ORVEN AI QA</span><span class="qa-live">SYSTEM ONLINE</span></div>
-                                        <div class="qa-layout">
-                                            <div class="qa-side"><span></span><span></span><span></span><span></span></div>
-                                            <div class="qa-main">
-                                                <div class="qa-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                                                <div class="qa-cards"><span>MODEL <b>98.4%</b></span><span>RISK <b>LOW</b></span><span>RAG <b>ACTIVE</b></span></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <video class="project-video-layer" preload="none" muted loop playsinline aria-hidden="true">
-                                        <source src="assets/videos/AI_animation.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="chrome-footer">
-                                    <span class="chrome-footer-hint">INTERACTIVE PREVIEW</span><button class="video-toggle-btn" type="button" aria-label="Toggle video preview"><i class="fas fa-play"></i> <span>Preview Reel</span></button></div>
+                <!-- Integrated Multi-Agent Development Workspace Bar -->
+                <div class="projects-agent-bar" id="projectsAgentBar">
+                    <div class="agent-bar-top">
+                        <div class="agent-bar-left">
+                            <span class="pulse-dot"></span>
+                            <span class="mono-xs cyan" id="projectsAgentStatus">MULTI-AGENT WORKSPACE // STANDBY</span>
+                        </div>
+                        <div class="agent-bar-code" id="projectsAgentCode"><code>// awaiting viewport entry...</code></div>
+                        <div class="agent-bar-right">
+                            <span class="mono-xs" id="projectsAgentCount">0 / 7</span>
+                            <button type="button" class="holo-toggle-btn" id="replayProjectsBuildBtn" title="Replay multi-agent build sequence">
+                                <i class="fas fa-rotate-right"></i> <span>Replay Build</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="agent-roster" id="agentRoster">
+                        <span class="roster-pill" data-role="structure"><i></i> STRUCTURE: <b id="statusStructure">IDLE</b></span>
+                        <span class="roster-pill" data-role="content"><i></i> CONTENT: <b id="statusContent">IDLE</b></span>
+                        <span class="roster-pill" data-role="visual"><i></i> VISUAL: <b id="statusVisual">IDLE</b></span>
+                        <span class="roster-pill" data-role="interact"><i></i> INTERACT: <b id="statusInteract">IDLE</b></span>
+                    </div>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+
+                    <!-- 01: ORVEN Enterprise AI Validation Platform (SVG Neural Evaluation Pipeline) -->
+                    <article class="hud-project-card liquid-target" data-scene="orven-qa" data-project-index="0">
+                        <div class="hud-corners card-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="project-fx-stage scene-orven-qa">
+                            <svg class="qa-neural-svg" viewBox="0 0 360 130" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="neural-path" d="M36,30 C110,30 120,65 180,65 C240,65 250,35 324,35" />
+                                <path class="neural-path delay-1" d="M36,65 C110,65 120,65 180,65 C240,65 250,65 324,65" />
+                                <path class="neural-path delay-2" d="M36,100 C110,100 120,65 180,65 C240,65 250,95 324,95" />
+                                <circle class="neural-node" cx="36" cy="30" r="5" />
+                                <circle class="neural-node" cx="36" cy="65" r="5" />
+                                <circle class="neural-node" cx="36" cy="100" r="5" />
+                                <circle class="neural-core" cx="180" cy="65" r="14" />
+                                <circle class="neural-node out" cx="324" cy="35" r="5" />
+                                <circle class="neural-node out" cx="324" cy="65" r="5" />
+                                <circle class="neural-node out" cx="324" cy="95" r="5" />
+                            </svg>
+                            <div class="qa-eval-badges"><span>ASSET</span><span>RAG GATE</span><span>RISK EVAL</span></div>
+                            <div class="project-fx-hud">
+                                <span class="mono-xs cyan">01 // AI GOVERNANCE &amp; PRODUCT DEV</span>
+                                <span class="status-badge live">LIVE</span>
                             </div>
                         </div>
-
-                        <div class="project-info-col">
-                            <div class="project-meta-top">
-                                <span class="project-num">01</span>
-                                <span class="project-category-badge">AI Governance &amp; Product Development</span>
+                        <div class="project-body">
+                            <h3>ORVEN &ndash; Enterprise AI Validation Platform</h3>
+                            <p>Contributed to an enterprise AI validation and governance platform supporting AI asset management, use-case oversight, risk assessment, model evaluation, RAG-based document workflows, analytics, and experiment tracking. The work combines product coordination, feature validation, documentation, and technical implementation.</p>
+                            <div class="tech-pills">
+                                <span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>Tailwind CSS</span><span>Vite</span>
                             </div>
-                            <h3 class="project-title">ORVEN &ndash; Enterprise AI Validation Platform</h3>
-                            <p class="project-desc">
-                                Contributed to an enterprise AI validation and governance platform supporting AI asset management, use-case oversight, risk assessment, model evaluation, RAG-based document workflows, analytics, and experiment tracking. The work combines product coordination, feature validation, documentation, and technical implementation.
-                            </p>
-                            <div class="project-tech-list">
-                                <span>React</span>
-                                <span>FastAPI</span>
-                                <span>PostgreSQL</span>
-                                <span>pgvector</span>
-                                <span>Tailwind CSS</span>
-                                <span>Vite</span>
-                            </div>
-                            <div class="project-links-row">
-                                <button class="btn-dark-sm" onclick="openProject('geniAIQA')">
-                                    <i class="fas fa-circle-info"></i> Case Study
-                                </button>
-                                <a href="https://orven-platform.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
-                                    <i class="fas fa-up-right-from-square"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Hemachandra-P/ORVEN-platform" target="_blank" rel="noopener noreferrer" class="btn-icon-sm" aria-label="ORVEN Platform GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- PROJECT 02: Android Malware Detection -->
-                    <article class="project-showcase-card reveal-card" data-video="assets/videos/Mobile_Security.mp4">
-                        <div class="project-media-col">
-                            <div class="media-chrome">
-                                <div class="chrome-bar">
-                                    <div class="chrome-dots"><span></span><span></span><span></span></div>
-                                    <span class="chrome-url">android-malware.ai</span>
-                                    <span class="chrome-status live">LIVE</span>
-                                </div>
-                                <div class="chrome-stage">
-                                    <div class="digital-preview mobile-security-preview">
-                                        <div class="security-grid"></div>
-                                        <div class="security-glow"></div>
-                                        <div class="phone-device">
-                                            <div class="phone-screen">
-                                                <div class="phone-status"><span>ANDROID / SECURE</span><b>LIVE</b></div>
-                                                <div class="lock-ring"><i class="fas fa-shield-halved"></i></div>
-                                                <div class="scan-label">THREAT SCAN <strong>0 DETECTED</strong></div>
-                                                <div class="phone-stats"><span>STATIC <b>PASS</b></span><span>DYNAMIC <b>PASS</b></span></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <video class="project-video-layer" preload="none" muted loop playsinline aria-hidden="true">
-                                        <source src="assets/videos/Mobile_Security.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="chrome-footer">
-                                    <span class="chrome-footer-hint">INTERACTIVE PREVIEW</span><button class="video-toggle-btn" type="button" aria-label="Toggle video preview"><i class="fas fa-play"></i> <span>Preview Reel</span></button></div>
-                            </div>
-                        </div>
-
-                        <div class="project-info-col">
-                            <div class="project-meta-top">
-                                <span class="project-num">02</span>
-                                <span class="project-category-badge featured">Featured Published Research</span>
-                            </div>
-                            <h3 class="project-title">Android Malware Detection Using Static &amp; Dynamic Analysis</h3>
-                            <p class="project-desc">
-                                Undergraduate research project applying static and dynamic analysis with machine learning and deep learning methods to classify Android malware. The research was presented and published at ICICST 2026, NIT Jalandhar.
-                            </p>
-                            <div class="project-tech-list">
-                                <span>Python</span>
-                                <span>Machine Learning</span>
-                                <span>1D-CNN</span>
-                                <span>Cyber Security</span>
-                            </div>
-                            <div class="project-links-row">
-                                <button class="btn-dark-sm" onclick="openProject('malware')">
-                                    <i class="fas fa-circle-info"></i> Case Study
-                                </button>
-                                <a href="https://android-malware-detection-using-static-ruxt.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
-                                    <i class="fas fa-up-right-from-square"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Hemachandra-P/Android-malware-Detection-using-Static-and-Dynamic-Analysis" target="_blank" rel="noopener noreferrer" class="btn-icon-sm" aria-label="Android Malware Detection GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                            <div class="project-actions">
+                                <button type="button" class="hud-btn-sm" onclick="openProject('geniAIQA')"><i class="fas fa-circle-info"></i> Details</button>
+                                <a href="https://orven-platform.vercel.app/" target="_blank" rel="noopener noreferrer" class="hud-btn-sm outline"><i class="fas fa-up-right-from-square"></i> Live Demo</a>
+                                <a href="https://github.com/Hemachandra-P/ORVEN-platform" target="_blank" rel="noopener noreferrer" class="hud-icon-btn" aria-label="ORVEN Platform GitHub"><i class="fab fa-github"></i></a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- PROJECT 03: ORVEN AI Chatbot -->
-                    <article class="project-showcase-card reveal-card" data-video="assets/videos/access-key.mp4">
-                        <div class="project-media-col">
-                            <div class="media-chrome">
-                                <div class="chrome-bar">
-                                    <div class="chrome-dots"><span></span><span></span><span></span></div>
-                                    <span class="chrome-url">orven-ai.hemachandrajoy176.workers.dev</span>
-                                    <span class="chrome-status live">LIVE</span>
-                                </div>
-                                <div class="chrome-stage">
-                                    <div class="digital-preview orven-chat-preview">
-                                        <div class="orven-robot-glow"></div>
-                                        <div class="orven-robot-orbit orbit-a"></div>
-                                        <div class="orven-robot-orbit orbit-b"></div>
-                                        <img class="orven-robot-core" src="assets/images/orven-robot-core.png" alt="ORVEN AI Chatbot Core" loading="lazy">
-                                        <div class="orven-preview-hud top-left"><span>ORVEN / AI CORE</span><b>ONLINE</b></div>
-                                        <div class="orven-preview-hud bottom-right"><span>INTELLIGENCE</span><i></i><span>CREATION</span><i></i><span>RESEARCH</span></div>
-                                    </div>
-                                    <video class="project-video-layer" preload="none" muted loop playsinline aria-hidden="true">
-                                        <source src="assets/videos/access-key.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="chrome-footer">
-                                    <span class="chrome-footer-hint">INTERACTIVE PREVIEW</span><button class="video-toggle-btn" type="button" aria-label="Toggle video preview"><i class="fas fa-play"></i> <span>Preview Reel</span></button></div>
+                    <!-- 02: Android Malware Detection (Canvas Binary Matrix + Radar & Scan Beam) -->
+                    <article class="hud-project-card liquid-target" data-scene="malware" data-project-index="1">
+                        <div class="hud-corners card-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="project-fx-stage scene-malware">
+                            <canvas class="scene-canvas" id="canvasMalware" aria-hidden="true"></canvas>
+                            <div class="malware-radar" aria-hidden="true">
+                                <div class="radar-sweep"></div>
+                                <i class="fas fa-shield-halved"></i>
+                            </div>
+                            <div class="sec-scan-beam" aria-hidden="true"></div>
+                            <div class="project-fx-hud">
+                                <span class="mono-xs cyan">02 // FEATURED PUBLISHED RESEARCH</span>
+                                <span class="status-badge live">LIVE</span>
                             </div>
                         </div>
-
-                        <div class="project-info-col">
-                            <div class="project-meta-top">
-                                <span class="project-num">03</span>
-                                <span class="project-category-badge">Full-Stack AI Workspace</span>
+                        <div class="project-body">
+                            <h3>Android Malware Detection Using Static &amp; Dynamic Analysis</h3>
+                            <p>Undergraduate research project applying static and dynamic analysis with machine learning and deep learning methods to classify Android malware. The research was presented and published at ICICST 2026, NIT Jalandhar.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>Machine Learning</span><span>1D-CNN</span><span>Cyber Security</span>
                             </div>
-                            <h3 class="project-title">ORVEN AI Chatbot</h3>
-                            <p class="project-desc">
-                                Developed a full-stack AI assistant workspace that brings together conversational AI, research support, coding assistance, image generation, web exploration, and productivity workflows.
-                            </p>
-                            <div class="project-tech-list">
-                                <span>Next.js</span>
-                                <span>TypeScript</span>
-                                <span>Cloudflare AI</span>
-                                <span>Three.js</span>
-                            </div>
-                            <div class="project-links-row">
-                                <button class="btn-dark-sm" onclick="openProject('orvenChatbot')">
-                                    <i class="fas fa-circle-info"></i> Case Study
-                                </button>
-                                <a href="https://orven-ai.hemachandrajoy176.workers.dev" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
-                                    <i class="fas fa-up-right-from-square"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Hemachandra-P/ORVEN-AI-CHATBOT" target="_blank" rel="noopener noreferrer" class="btn-icon-sm" aria-label="ORVEN AI Chatbot GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                            <div class="project-actions">
+                                <button type="button" class="hud-btn-sm" onclick="openProject('malware')"><i class="fas fa-circle-info"></i> Details</button>
+                                <a href="https://android-malware-detection-using-static-ruxt.onrender.com/" target="_blank" rel="noopener noreferrer" class="hud-btn-sm outline"><i class="fas fa-up-right-from-square"></i> Live Demo</a>
+                                <a href="https://github.com/Hemachandra-P/Android-malware-Detection-using-Static-and-Dynamic-Analysis" target="_blank" rel="noopener noreferrer" class="hud-icon-btn" aria-label="Android Malware Detection GitHub"><i class="fab fa-github"></i></a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- PROJECT 04: Fake News Detection -->
-                    <article class="project-showcase-card reveal-card" data-video="assets/videos/news.mp4">
-                        <div class="project-media-col">
-                            <div class="media-chrome">
-                                <div class="chrome-bar">
-                                    <div class="chrome-dots"><span></span><span></span><span></span></div>
-                                    <span class="chrome-url">fake-news.ai</span>
-                                    <span class="chrome-status">NLP</span>
-                                </div>
-                                <div class="chrome-stage">
-                                    <div class="digital-preview news-preview">
-                                        <div class="news-head"><span>TRUTHCHECK <em>AI</em></span><b>ANALYZING</b></div>
-                                        <div class="news-dashboard">
-                                            <div class="news-story featured">
-                                                <span class="news-tag">ARTICLE ANALYSIS</span>
-                                                <strong>AI detects misleading patterns in digital news</strong>
-                                                <small>Source consistency &middot; language signals &middot; claim matching</small>
-                                            </div>
-                                            <div class="news-score">
-                                                <div class="score-ring"><strong>94</strong><span>%</span></div>
-                                                <div><b>CREDIBILITY</b><small>HIGH CONFIDENCE</small></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <video class="project-video-layer" preload="none" muted loop playsinline aria-hidden="true">
-                                        <source src="assets/videos/news.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="chrome-footer">
-                                    <span class="chrome-footer-hint">INTERACTIVE PREVIEW</span><button class="video-toggle-btn" type="button" aria-label="Toggle video preview"><i class="fas fa-play"></i> <span>Preview Reel</span></button></div>
+                    <!-- 03: ORVEN AI Chatbot (CSS 3D Orbital Gyroscope + Token Wave) -->
+                    <article class="hud-project-card liquid-target" data-scene="chatbot" data-project-index="2">
+                        <div class="hud-corners card-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="project-fx-stage scene-chatbot">
+                            <div class="gyro-stage" aria-hidden="true">
+                                <div class="gyro-ring r1"></div>
+                                <div class="gyro-ring r2"></div>
+                                <div class="gyro-core"></div>
+                            </div>
+                            <div class="token-bars" aria-hidden="true">
+                                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                            </div>
+                            <div class="project-fx-hud">
+                                <span class="mono-xs cyan">03 // FULL-STACK AI WORKSPACE</span>
+                                <span class="status-badge live">LIVE</span>
                             </div>
                         </div>
-
-                        <div class="project-info-col">
-                            <div class="project-meta-top">
-                                <span class="project-num">04</span>
-                                <span class="project-category-badge">AI / ML Project</span>
+                        <div class="project-body">
+                            <h3>ORVEN AI Chatbot</h3>
+                            <p>Developed a full-stack AI assistant workspace that brings together conversational AI, research support, coding assistance, image generation, web exploration, and productivity workflows.</p>
+                            <div class="tech-pills">
+                                <span>Next.js</span><span>TypeScript</span><span>Cloudflare AI</span><span>Three.js</span>
                             </div>
-                            <h3 class="project-title">Fake News Detection</h3>
-                            <p class="project-desc">
-                                Built an NLP-based classification project to distinguish genuine and misleading news articles using text processing and machine learning models.
-                            </p>
-                            <div class="project-tech-list">
-                                <span>Python</span>
-                                <span>NLP</span>
-                                <span>TF-IDF</span>
-                                <span>XGBoost</span>
-                            </div>
-                            <div class="project-links-row">
-                                <button class="btn-dark-sm" onclick="openProject('fakeNews')">
-                                    <i class="fas fa-circle-info"></i> Case Study
-                                </button>
-                                <a href="https://github.com/Hemachandra-P/Fake-news-detection" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
-                                    <i class="fab fa-github"></i> View Repository
-                                </a>
+                            <div class="project-actions">
+                                <button type="button" class="hud-btn-sm" onclick="openProject('orvenChatbot')"><i class="fas fa-circle-info"></i> Details</button>
+                                <a href="https://orven-ai.hemachandrajoy176.workers.dev" target="_blank" rel="noopener noreferrer" class="hud-btn-sm outline"><i class="fas fa-up-right-from-square"></i> Live Demo</a>
+                                <a href="https://github.com/Hemachandra-P/ORVEN-AI-CHATBOT" target="_blank" rel="noopener noreferrer" class="hud-icon-btn" aria-label="ORVEN AI Chatbot GitHub"><i class="fab fa-github"></i></a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- PROJECT 05: Water Quality Prediction -->
-                    <article class="project-showcase-card reveal-card" data-video="assets/videos/water_quality.mp4">
-                        <div class="project-media-col">
-                            <div class="media-chrome">
-                                <div class="chrome-bar">
-                                    <div class="chrome-dots"><span></span><span></span><span></span></div>
-                                    <span class="chrome-url">water-quality.ai</span>
-                                    <span class="chrome-status live">LIVE</span>
-                                </div>
-                                <div class="chrome-stage">
-                                    <div class="digital-preview water-preview">
-                                        <div class="water-top"><span>WATER / AI MONITOR</span><b>LIVE</b></div>
-                                        <div class="water-orb"><span>92</span><small>QUALITY</small></div>
-                                        <div class="water-metrics"><span>pH <b>7.2</b></span><span>O&#8322; <b>8.6</b></span><span>TEMP <b>24&deg;</b></span></div>
-                                    </div>
-                                    <video class="project-video-layer" preload="none" muted loop playsinline aria-hidden="true">
-                                        <source src="assets/videos/water_quality.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="chrome-footer">
-                                    <span class="chrome-footer-hint">INTERACTIVE PREVIEW</span><button class="video-toggle-btn" type="button" aria-label="Toggle video preview"><i class="fas fa-play"></i> <span>Preview Reel</span></button></div>
+                    <!-- 04: Fake News Detection (NLP Verification Stream + Classification Split) -->
+                    <article class="hud-project-card liquid-target" data-scene="fakenews" data-project-index="3">
+                        <div class="hud-corners card-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="project-fx-stage scene-fakenews">
+                            <div class="nlp-stream" aria-hidden="true">
+                                <div class="nlp-row"><span>CLAIM_01 // TF-IDF</span><b class="pass">VERIFIED</b></div>
+                                <div class="nlp-row delay"><span>CLAIM_02 // XGBOOST</span><b class="warn">FLAGGED</b></div>
+                                <div class="nlp-row delay-2"><span>CLAIM_03 // NLP_SCORE</span><b class="pass">CREDIBLE</b></div>
+                            </div>
+                            <div class="project-fx-hud">
+                                <span class="mono-xs cyan">04 // AI / ML PROJECT</span>
+                                <span class="status-badge">NLP</span>
                             </div>
                         </div>
-
-                        <div class="project-info-col">
-                            <div class="project-meta-top">
-                                <span class="project-num">05</span>
-                                <span class="project-category-badge">Environmental AI Research</span>
+                        <div class="project-body">
+                            <h3>Fake News Detection</h3>
+                            <p>Built an NLP-based classification project to distinguish genuine and misleading news articles using text processing and machine learning models.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>NLP</span><span>TF-IDF</span><span>XGBoost</span>
                             </div>
-                            <h3 class="project-title">Water Quality Prediction</h3>
-                            <p class="project-desc">
-                                Applied machine learning classification techniques to environmental datasets to explore water-quality assessment and prediction.
-                            </p>
-                            <div class="project-tech-list">
-                                <span>Python</span>
-                                <span>Pandas</span>
-                                <span>Scikit-learn</span>
-                                <span>KNN</span>
-                            </div>
-                            <div class="project-links-row">
-                                <button class="btn-dark-sm" onclick="openProject('waterQuality')">
-                                    <i class="fas fa-circle-info"></i> Case Study
-                                </button>
-                                <a href="https://water-probability-prediction-system-mft5.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
-                                    <i class="fas fa-up-right-from-square"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Hemachandra-P/Water_qualty_Prediction" target="_blank" rel="noopener noreferrer" class="btn-icon-sm" aria-label="Water Quality Prediction GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                            <div class="project-actions">
+                                <button type="button" class="hud-btn-sm" onclick="openProject('fakeNews')"><i class="fas fa-circle-info"></i> Details</button>
+                                <a href="https://github.com/Hemachandra-P/Fake-news-detection" target="_blank" rel="noopener noreferrer" class="hud-btn-sm outline"><i class="fab fa-github"></i> GitHub</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- PROJECT 06: Web-Based Health Diagnosis System -->
-                    <article class="project-showcase-card reveal-card" data-video="assets/videos/Healthcare.mp4">
-                        <div class="project-media-col">
-                            <div class="media-chrome">
-                                <div class="chrome-bar">
-                                    <div class="chrome-dots"><span></span><span></span><span></span></div>
-                                    <span class="chrome-url">health-diagnosis.ai</span>
-                                    <span class="chrome-status live">LIVE</span>
-                                </div>
-                                <div class="chrome-stage">
-                                    <div class="digital-preview health-preview">
-                                        <div class="health-cross"><i class="fas fa-heart-pulse"></i></div>
-                                        <div class="health-panel"><span>AI DIAGNOSTIC</span><strong>98.1%</strong><small>confidence</small></div>
-                                        <div class="health-chip"><span></span> SYSTEM STABLE</div>
-                                    </div>
-                                    <video class="project-video-layer" preload="none" muted loop playsinline aria-hidden="true">
-                                        <source src="assets/videos/Healthcare.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="chrome-footer">
-                                    <span class="chrome-footer-hint">INTERACTIVE PREVIEW</span><button class="video-toggle-btn" type="button" aria-label="Toggle video preview"><i class="fas fa-play"></i> <span>Preview Reel</span></button></div>
+                    <!-- 05: Water Quality Prediction (Canvas 2D Fluid River Sine Waves + Sensor Buoys) -->
+                    <article class="hud-project-card liquid-target" data-scene="water" data-project-index="4">
+                        <div class="hud-corners card-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="project-fx-stage scene-water">
+                            <canvas class="scene-canvas" id="canvasWater" aria-hidden="true"></canvas>
+                            <div class="sensor-buoys" aria-hidden="true">
+                                <span>pH 7.2</span><span>O&#8322; 8.6</span><span>KNN</span>
+                            </div>
+                            <div class="project-fx-hud">
+                                <span class="mono-xs cyan">05 // ENVIRONMENTAL AI RESEARCH</span>
+                                <span class="status-badge live">LIVE</span>
                             </div>
                         </div>
-
-                        <div class="project-info-col">
-                            <div class="project-meta-top">
-                                <span class="project-num">06</span>
-                                <span class="project-category-badge">Academic Research Project</span>
+                        <div class="project-body">
+                            <h3>Water Quality Prediction</h3>
+                            <p>Applied machine learning classification techniques to environmental datasets to explore water-quality assessment and prediction.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>KNN</span>
                             </div>
-                            <h3 class="project-title">Web-Based Health Diagnosis System</h3>
-                            <p class="project-desc">
-                                Developed an academic healthcare application combining deep learning and ontology-based knowledge to support preliminary disease diagnosis.
-                            </p>
-                            <div class="project-tech-list">
-                                <span>Java</span>
-                                <span>MySQL</span>
-                                <span>CNN</span>
-                                <span>Ontology</span>
-                            </div>
-                            <div class="project-links-row">
-                                <button class="btn-dark-sm" onclick="openProject('healthDiagnosis')">
-                                    <i class="fas fa-circle-info"></i> Case Study
-                                </button>
-                                <a href="https://web-based-health-diagnosis-system-rohan.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
-                                    <i class="fas fa-up-right-from-square"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Hemachandra-P/Web-based-Health-Diagnosis-System" target="_blank" rel="noopener noreferrer" class="btn-icon-sm" aria-label="Health Diagnosis GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                            <div class="project-actions">
+                                <button type="button" class="hud-btn-sm" onclick="openProject('waterQuality')"><i class="fas fa-circle-info"></i> Details</button>
+                                <a href="https://water-probability-prediction-system-mft5.onrender.com/" target="_blank" rel="noopener noreferrer" class="hud-btn-sm outline"><i class="fas fa-up-right-from-square"></i> Live Demo</a>
+                                <a href="https://github.com/Hemachandra-P/Water_qualty_Prediction" target="_blank" rel="noopener noreferrer" class="hud-icon-btn" aria-label="Water Quality GitHub"><i class="fab fa-github"></i></a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- PROJECT 07: Photography Portfolio Website -->
-                    <article class="project-showcase-card reveal-card" data-video="assets/videos/photography.mp4">
-                        <div class="project-media-col">
-                            <div class="media-chrome">
-                                <div class="chrome-bar">
-                                    <div class="chrome-dots"><span></span><span></span><span></span></div>
-                                    <span class="chrome-url">photography.ai</span>
-                                    <span class="chrome-status live">LIVE</span>
-                                </div>
-                                <div class="chrome-stage">
-                                    <div class="digital-preview photo-preview">
-                                        <div class="photo-top"><span>PHOTOGRAPHY / 01</span><b>LIVE GALLERY</b></div>
-                                        <div class="photo-stage">
-                                            <div class="photo-frame main-frame"><span>PORTRAIT</span></div>
-                                            <div class="photo-frame side-frame one"><span>LANDSCAPE</span></div>
-                                            <div class="photo-frame side-frame two"><span>STREET</span></div>
-                                        </div>
-                                        <div class="photo-footer"><span>CAPTURED MOMENTS</span><b>170+ FRAMES</b></div>
-                                    </div>
-                                    <video class="project-video-layer" preload="none" muted loop playsinline aria-hidden="true">
-                                        <source src="assets/videos/photography.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="chrome-footer">
-                                    <span class="chrome-footer-hint">INTERACTIVE PREVIEW</span><button class="video-toggle-btn" type="button" aria-label="Toggle video preview"><i class="fas fa-play"></i> <span>Preview Reel</span></button></div>
+                    <!-- 06: Web-Based Health Diagnosis System (SVG ECG Pulse + Ontology Nodes) -->
+                    <article class="hud-project-card liquid-target" data-scene="health" data-project-index="5">
+                        <div class="hud-corners card-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="project-fx-stage scene-health">
+                            <svg class="ecg-svg" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
+                                <polyline class="ecg-line" points="0,68 65,68 82,68 92,40 104,95 118,22 132,88 144,68 205,68 220,68 232,42 244,92 256,26 268,85 280,68 360,68" />
+                            </svg>
+                            <div class="ontology-nodes" aria-hidden="true">
+                                <span>CNN</span><i></i><span>ONTOLOGY</span><i></i><span>DIAGNOSIS</span>
+                            </div>
+                            <div class="project-fx-hud">
+                                <span class="mono-xs cyan">06 // ACADEMIC RESEARCH PROJECT</span>
+                                <span class="status-badge live">LIVE</span>
                             </div>
                         </div>
+                        <div class="project-body">
+                            <h3>Web-Based Health Diagnosis System</h3>
+                            <p>Developed an academic healthcare application combining deep learning and ontology-based knowledge to support preliminary disease diagnosis.</p>
+                            <div class="tech-pills">
+                                <span>Java</span><span>MySQL</span><span>CNN</span><span>Ontology</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="hud-btn-sm" onclick="openProject('healthDiagnosis')"><i class="fas fa-circle-info"></i> Details</button>
+                                <a href="https://web-based-health-diagnosis-system-rohan.onrender.com/" target="_blank" rel="noopener noreferrer" class="hud-btn-sm outline"><i class="fas fa-up-right-from-square"></i> Live Demo</a>
+                                <a href="https://github.com/Hemachandra-P/Web-based-Health-Diagnosis-System" target="_blank" rel="noopener noreferrer" class="hud-icon-btn" aria-label="Health Diagnosis GitHub"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </article>
 
-                        <div class="project-info-col">
-                            <div class="project-meta-top">
-                                <span class="project-num">07</span>
-                                <span class="project-category-badge">Full-Stack Project</span>
+                    <!-- 07: Photography Portfolio Website (SVG Camera Aperture + Composition Grid + Light Trails) -->
+                    <article class="hud-project-card liquid-target" data-scene="photography" data-project-index="6">
+                        <div class="hud-corners card-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="project-fx-stage scene-photography">
+                            <div class="thirds-grid" aria-hidden="true"></div>
+                            <div class="aperture-wrap" aria-hidden="true">
+                                <svg class="aperture-svg" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ap-outer" />
+                                    <polygon points="50,12 72,38 50,48" class="ap-blade" />
+                                    <polygon points="86,34 74,64 56,52" class="ap-blade" />
+                                    <polygon points="78,76 46,82 52,58" class="ap-blade" />
+                                    <polygon points="34,86 22,56 44,58" class="ap-blade" />
+                                    <polygon points="14,52 34,26 44,46" class="ap-blade" />
+                                    <circle cx="50" cy="50" r="14" class="ap-inner" />
+                                </svg>
                             </div>
-                            <h3 class="project-title">Photography Portfolio Website</h3>
-                            <p class="project-desc">
-                                Designed and deployed a photography portfolio featuring 170+ photographs, curated collections, cloud-based image storage, and an admin dashboard for gallery management&mdash;combining creative work with end-to-end digital project delivery.
-                            </p>
-                            <div class="project-tech-list">
-                                <span>Flask</span>
-                                <span>Python</span>
-                                <span>Supabase</span>
-                                <span>PostgreSQL</span>
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-                                <span>Vercel</span>
+                            <div class="bokeh-trail b1" aria-hidden="true"></div>
+                            <div class="bokeh-trail b2" aria-hidden="true"></div>
+                            <div class="project-fx-hud">
+                                <span class="mono-xs cyan">07 // FULL-STACK PROJECT</span>
+                                <span class="status-badge live">LIVE</span>
                             </div>
-                            <div class="project-links-row">
-                                <button class="btn-dark-sm" onclick="openProject('photography')">
-                                    <i class="fas fa-circle-info"></i> Case Study
-                                </button>
-                                <a href="https://photography-website-joy.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
-                                    <i class="fas fa-up-right-from-square"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Hemachandra-P/photography-website_joy" target="_blank" rel="noopener noreferrer" class="btn-icon-sm" aria-label="Photography Portfolio GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                        </div>
+                        <div class="project-body">
+                            <h3>Photography Portfolio Website</h3>
+                            <p>Designed and deployed a photography portfolio featuring 170+ photographs, curated collections, cloud-based image storage, and an admin dashboard for gallery management&mdash;combining creative work with end-to-end digital project delivery.</p>
+                            <div class="tech-pills">
+                                <span>Flask</span><span>Python</span><span>Supabase</span><span>PostgreSQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="hud-btn-sm" onclick="openProject('photography')"><i class="fas fa-circle-info"></i> Details</button>
+                                <a href="https://photography-website-joy.vercel.app/" target="_blank" rel="noopener noreferrer" class="hud-btn-sm outline"><i class="fas fa-up-right-from-square"></i> Live Demo</a>
+                                <a href="https://github.com/Hemachandra-P/photography-website_joy" target="_blank" rel="noopener noreferrer" class="hud-icon-btn" aria-label="Photography Portfolio GitHub"><i class="fab fa-github"></i></a>
                             </div>
                         </div>
                     </article>
@@ -773,88 +629,64 @@
             </div>
         </section>
 
-        <!-- ================= 05. RESEARCH & ACADEMIC PROJECTS (DARK) ================= -->
-        <section id="research" class="research-section theme-dark">
+        <!-- ================= 05. RESEARCH & PUBLICATIONS ================= -->
+        <section id="research" class="hud-section flythrough-section">
             <div class="container">
-                <div class="section-header dark-header reveal-block">
-                    <div class="section-index-row">
-                        <span class="section-num">04</span>
-                        <span class="section-tag">RESEARCH &amp; PEER REVIEW</span>
-                    </div>
-                    <h2 class="section-title">Research, Publications &amp;<br>ICICST 2026.</h2>
-                    <p class="section-lead">
-                        Showcasing my research projects, conference presentation, and peer-review contributions in Artificial Intelligence, Machine Learning, and healthcare technology.
-                    </p>
+                <div class="section-hud-head reveal-hud">
+                    <div class="hud-index"><span>SECTOR 05</span><em>// SCIENTIFIC PUBLICATIONS</em></div>
+                    <h2>Research &amp; Academic Projects</h2>
+                    <p>Showcasing my research projects, conference presentation, and peer-review contributions in Artificial Intelligence, Machine Learning, and healthcare technology.</p>
                 </div>
 
-                <!-- Highlight Bento Grid -->
                 <div class="research-grid">
-                    <!-- Major Research Card -->
-                    <article class="research-card featured-research reveal-card">
-                        <div class="research-card-head">
-                            <span class="research-tag">MAJOR RESEARCH &bull; ICICST 2026</span>
-                            <div class="research-icon"><i class="fas fa-shield-halved"></i></div>
+                    <article class="hud-panel reveal-card">
+                        <div class="panel-head">
+                            <span class="mono-xs cyan">MAJOR RESEARCH // ICICST 2026</span>
+                            <div class="panel-icon"><i class="fas fa-shield-halved"></i></div>
                         </div>
                         <h3>Android Malware Detection Using Static &amp; Dynamic Analysis</h3>
-                        <p>
-                            A major undergraduate research project focused on Android malware detection using static and dynamic analysis. Applied Machine Learning and Deep Learning algorithms, including KNN, Naive Bayes, Decision Tree, Random Forest, and 1D-CNN for malware classification.
-                        </p>
-                        <div class="research-chips">
-                            <span><i class="fas fa-robot"></i> AI &amp; ML</span>
-                            <span><i class="fas fa-shield-virus"></i> Malware Detection</span>
-                            <span><i class="fas fa-university"></i> ICICST 2026 &ndash; NIT Jalandhar</span>
-                            <span><i class="fas fa-chalkboard-teacher"></i> Conference Presentation</span>
+                        <p>A major undergraduate research project focused on Android malware detection using static and dynamic analysis. Applied Machine Learning and Deep Learning algorithms, including KNN, Naive Bayes, Decision Tree, Random Forest, and 1D-CNN for malware classification.</p>
+                        <div class="tech-pills">
+                            <span>AI &amp; ML</span><span>Malware Detection</span><span>ICICST 2026 &ndash; NIT Jalandhar</span><span>Conference Presentation</span>
                         </div>
-                        <button class="btn-glass-accent" onclick="openCertificate('assets/certificates/Hemachandra_ICICST.pdf','ICICST 2026 Presentation Certificate')">
+                        <button type="button" class="hud-btn-sm" onclick="openCertificate('assets/certificates/Hemachandra_ICICST.pdf','ICICST 2026 Presentation Certificate')">
                             <i class="fas fa-certificate"></i> View Presentation Certificate
                         </button>
                     </article>
 
-                    <!-- Minor Research Card -->
-                    <article class="research-card reveal-card">
-                        <div class="research-card-head">
-                            <span class="research-tag">MINOR RESEARCH PROJECT</span>
-                            <div class="research-icon"><i class="fas fa-heart-pulse"></i></div>
+                    <article class="hud-panel reveal-card">
+                        <div class="panel-head">
+                            <span class="mono-xs">MINOR RESEARCH PROJECT</span>
+                            <div class="panel-icon"><i class="fas fa-heart-pulse"></i></div>
                         </div>
                         <h3>Web-Based Health Diagnosis System</h3>
-                        <p>
-                            A minor academic research project exploring the application of Deep Learning and ontology-based knowledge for preliminary disease diagnosis. Developed a web-based healthcare system combining intelligent prediction techniques with structured medical knowledge.
-                        </p>
-                        <div class="research-chips">
-                            <span><i class="fas fa-brain"></i> Deep Learning</span>
-                            <span><i class="fas fa-sitemap"></i> Ontology</span>
-                            <span><i class="fas fa-heartbeat"></i> Healthcare Technology</span>
-                            <span><i class="fas fa-graduation-cap"></i> Minor Research Project</span>
+                        <p>A minor academic research project exploring the application of Deep Learning and ontology-based knowledge for preliminary disease diagnosis. Developed a web-based healthcare system combining intelligent prediction techniques with structured medical knowledge.</p>
+                        <div class="tech-pills">
+                            <span>Deep Learning</span><span>Ontology</span><span>Healthcare Technology</span><span>Minor Research Project</span>
                         </div>
-                        <span class="research-static-badge">Academic Research Project</span>
+                        <span class="mono-xs">Academic Research Project</span>
                     </article>
 
-                    <!-- Conference Presentation Card -->
-                    <article class="research-card reveal-card">
-                        <div class="research-card-head">
-                            <span class="research-tag">CONFERENCE PRESENTATION</span>
-                            <div class="research-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <article class="hud-panel reveal-card">
+                        <div class="panel-head">
+                            <span class="mono-xs cyan">CONFERENCE PRESENTATION</span>
+                            <div class="panel-icon"><i class="fas fa-chalkboard-teacher"></i></div>
                         </div>
                         <h3>Conference Presentation &ndash; ICICST 2026</h3>
-                        <p>
-                            Presented my Android Malware Detection research at ICICST 2026, NIT Jalandhar, explaining the methodology, implementation, and experimental results before researchers and academicians.
-                        </p>
-                        <button class="btn-glass-accent" onclick="openCertificate('assets/certificates/Hemachandra_ICICST.pdf','ICICST 2026 Presentation')">
+                        <p>Presented my Android Malware Detection research at ICICST 2026, NIT Jalandhar, explaining the methodology, implementation, and experimental results before researchers and academicians.</p>
+                        <button type="button" class="hud-btn-sm" onclick="openCertificate('assets/certificates/Hemachandra_ICICST.pdf','ICICST 2026 Presentation')">
                             <i class="fas fa-certificate"></i> View Certificate
                         </button>
                     </article>
 
-                    <!-- Research Reviewer Card -->
-                    <article class="research-card reveal-card">
-                        <div class="research-card-head">
-                            <span class="research-tag">PEER REVIEW CONTRIBUTION</span>
-                            <div class="research-icon"><i class="fas fa-user-check"></i></div>
+                    <article class="hud-panel reveal-card">
+                        <div class="panel-head">
+                            <span class="mono-xs cyan">PEER REVIEW // ICICST 2026</span>
+                            <div class="panel-icon"><i class="fas fa-user-check"></i></div>
                         </div>
                         <h3>Research Reviewer &ndash; ICICST 2026</h3>
-                        <p>
-                            Reviewed Artificial Intelligence and Machine Learning research papers by evaluating their technical quality, originality, methodology, and research contributions.
-                        </p>
-                        <button class="btn-glass-accent" onclick="openCertificate('assets/certificates/Hemachandra_Reviewer.pdf','Reviewer – ICICST 2026')">
+                        <p>Reviewed Artificial Intelligence and Machine Learning research papers by evaluating their technical quality, originality, methodology, and research contributions.</p>
+                        <button type="button" class="hud-btn-sm" onclick="openCertificate('assets/certificates/Hemachandra_Reviewer.pdf','Reviewer – ICICST 2026')">
                             <i class="fas fa-certificate"></i> View Certificate
                         </button>
                     </article>
@@ -862,250 +694,187 @@
             </div>
         </section>
 
-        <!-- ================= 06. SKILLS SECTION (LIGHT EDITORIAL) ================= -->
-        <section id="skills" class="skills-section theme-light">
+        <!-- ================= 06. SKILLS & CAPABILITIES ================= -->
+        <section id="skills" class="hud-section flythrough-section">
             <div class="container">
-                <div class="section-header light-header reveal-block">
-                    <div class="section-index-row">
-                        <span class="section-num">05</span>
-                        <span class="section-tag">CAPABILITIES</span>
-                    </div>
-                    <h2 class="section-title">Technology &amp; Management<br>Skills.</h2>
-                    <p class="section-lead">
-                        A combination of technical knowledge, business understanding, and operational skills to support technology-driven initiatives.
-                    </p>
+                <div class="section-hud-head reveal-hud">
+                    <div class="hud-index"><span>SECTOR 06</span><em>// CAPABILITY MATRIX</em></div>
+                    <h2>Technology &amp; Management Skills</h2>
+                    <p>A combination of technical knowledge, business understanding, and operational skills to support technology-driven initiatives.</p>
                 </div>
 
-                <div class="skills-editorial-grid">
-                    <!-- Category 1 -->
-                    <div class="skill-panel reveal-card">
-                        <div class="skill-panel-header">
-                            <div class="skill-panel-icon"><i class="fas fa-microchip"></i></div>
-                            <div>
-                                <h3>AI &amp; Emerging Technology</h3>
-                                <span class="skill-sub">AI Governance &amp; Innovation</span>
-                            </div>
+                <div class="hud-three-grid">
+                    <div class="hud-panel reveal-card">
+                        <div class="panel-head">
+                            <span class="mono-xs">AI GOVERNANCE &amp; INNOVATION</span>
+                            <div class="panel-icon"><i class="fas fa-microchip"></i></div>
                         </div>
-                        <div class="skill-tags">
-                            <span><i class="fas fa-brain"></i> Machine Learning</span>
-                            <span><i class="fas fa-network-wired"></i> Deep Learning</span>
-                            <span><i class="fas fa-language"></i> NLP</span>
-                            <span><i class="fas fa-shield-halved"></i> AI Governance</span>
-                            <span><i class="fas fa-triangle-exclamation"></i> AI Risk Assessment</span>
-                            <span><i class="fas fa-robot"></i> LLMs</span>
-                            <span><i class="fas fa-database"></i> RAG</span>
-                            <span><i class="fas fa-wand-magic-sparkles"></i> Prompt Engineering</span>
-                            <span><i class="fas fa-shield-virus"></i> AI Risk Research</span>
-                            <span><i class="fas fa-chart-line"></i> Model Evaluation</span>
+                        <h3>AI &amp; Emerging Technology</h3>
+                        <div class="tech-pills">
+                            <span>Machine Learning</span><span>Deep Learning</span><span>NLP</span><span>AI Governance</span><span>AI Risk Assessment</span><span>LLMs</span><span>RAG</span><span>Prompt Engineering</span><span>AI Risk Research</span><span>Model Evaluation</span>
                         </div>
-                        <p class="skill-note">
-                            Interested in responsible AI adoption, AI risk research, governance frameworks, model evaluation, and applying emerging technologies to practical business challenges.
-                        </p>
+                        <p class="panel-note">Interested in responsible AI adoption, AI risk research, governance frameworks, model evaluation, and applying emerging technologies to practical business challenges.</p>
                     </div>
 
-                    <!-- Category 2 -->
-                    <div class="skill-panel reveal-card">
-                        <div class="skill-panel-header">
-                            <div class="skill-panel-icon"><i class="fas fa-briefcase"></i></div>
-                            <div>
-                                <h3>Business &amp; Management</h3>
-                                <span class="skill-sub">Operations &amp; Product Strategy</span>
-                            </div>
+                    <div class="hud-panel reveal-card">
+                        <div class="panel-head">
+                            <span class="mono-xs">OPERATIONS &amp; STRATEGY</span>
+                            <div class="panel-icon"><i class="fas fa-briefcase"></i></div>
                         </div>
-                        <div class="skill-tags">
-                            <span><i class="fas fa-building"></i> Business Operations</span>
-                            <span><i class="fas fa-chart-pie"></i> Business Analysis</span>
-                            <span><i class="fas fa-handshake"></i> Business Development</span>
-                            <span><i class="fas fa-box"></i> Product Coordination</span>
-                            <span><i class="fas fa-tasks"></i> Project Coordination</span>
-                            <span><i class="fas fa-users"></i> Stakeholder Management</span>
-                            <span><i class="fas fa-gears"></i> Process Improvement</span>
-                            <span><i class="fas fa-people-group"></i> Cross-functional Collaboration</span>
-                            <span><i class="fas fa-file-lines"></i> Business Documentation</span>
-                            <span><i class="fas fa-calendar-check"></i> Event &amp; Initiative Coordination</span>
+                        <h3>Business &amp; Management</h3>
+                        <div class="tech-pills">
+                            <span>Business Operations</span><span>Business Analysis</span><span>Business Development</span><span>Product Coordination</span><span>Project Coordination</span><span>Stakeholder Management</span><span>Process Improvement</span><span>Cross-functional Collaboration</span><span>Business Documentation</span><span>Event &amp; Initiative Coordination</span>
                         </div>
-                        <p class="skill-note">
-                            Experience supporting startup operations, coordinating cross-functional initiatives, contributing to product improvements, external collaborations, and business development activities.
-                        </p>
+                        <p class="panel-note">Experience supporting startup operations, coordinating cross-functional initiatives, contributing to product improvements, external collaborations, and business development activities.</p>
                     </div>
 
-                    <!-- Category 3 -->
-                    <div class="skill-panel reveal-card">
-                        <div class="skill-panel-header">
-                            <div class="skill-panel-icon"><i class="fas fa-code"></i></div>
-                            <div>
-                                <h3>Technical Tools &amp; Data</h3>
-                                <span class="skill-sub">Programming &amp; Productivity</span>
-                            </div>
+                    <div class="hud-panel reveal-card">
+                        <div class="panel-head">
+                            <span class="mono-xs">PROGRAMMING &amp; PRODUCTIVITY</span>
+                            <div class="panel-icon"><i class="fas fa-code"></i></div>
                         </div>
-                        <div class="skill-tags">
-                            <span><i class="fab fa-python"></i> Python</span>
-                            <span><i class="fas fa-database"></i> SQL</span>
-                            <span><i class="fab fa-html5"></i> HTML5</span>
-                            <span><i class="fab fa-css3-alt"></i> CSS3</span>
-                            <span><i class="fas fa-server"></i> Django</span>
-                            <span><i class="fas fa-database"></i> MySQL</span>
-                            <span><i class="fas fa-database"></i> PostgreSQL</span>
-                            <span><i class="fab fa-git-alt"></i> Git</span>
-                            <span><i class="fab fa-github"></i> GitHub</span>
-                            <span><i class="fas fa-code"></i> VS Code</span>
-                            <span><i class="fas fa-book"></i> Jupyter Notebook</span>
-                            <span><i class="fas fa-fire"></i> Google Colab</span>
-                            <span><i class="fas fa-table"></i> Pandas</span>
-                            <span><i class="fas fa-chart-bar"></i> NumPy</span>
-                            <span><i class="fas fa-chart-line"></i> Matplotlib</span>
-                            <span><i class="fas fa-cogs"></i> Scikit-learn</span>
-                            <span><i class="fas fa-microchip"></i> TensorFlow</span>
-                            <span><i class="fas fa-file-excel"></i> MS Excel</span>
-                            <span><i class="fas fa-file-powerpoint"></i> PowerPoint</span>
+                        <h3>Technical Tools &amp; Data</h3>
+                        <div class="tech-pills">
+                            <span>Python</span><span>SQL</span><span>HTML5</span><span>CSS3</span><span>Django</span><span>MySQL</span><span>PostgreSQL</span><span>Git</span><span>GitHub</span><span>VS Code</span><span>Jupyter Notebook</span><span>Google Colab</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Scikit-learn</span><span>TensorFlow</span><span>MS Excel</span><span>PowerPoint</span>
                         </div>
-                        <p class="skill-note">
-                            Familiar with software development, databases, data analysis, productivity tools, and technical platforms used for project execution and business reporting.
-                        </p>
+                        <p class="panel-note">Familiar with software development, databases, data analysis, productivity tools, and technical platforms used for project execution and business reporting.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= 07. CERTIFICATIONS GALLERY (LIGHT ALT) ================= -->
-        <section id="Certifications" class="certs-section theme-light-alt">
+        <!-- ================= 07. 3D CYLINDER CAROUSEL — CERTIFICATIONS (FX E) ================= -->
+        <section id="Certifications" class="hud-section flythrough-section">
             <div class="container">
-                <div class="section-header light-header reveal-block">
-                    <div class="section-index-row">
-                        <span class="section-num">06</span>
-                        <span class="section-tag">CREDENTIALS</span>
-                    </div>
-                    <h2 class="section-title">Certifications &amp;<br>Recognition.</h2>
-                    <p class="section-lead">
-                        Certifications, research recognition, and continued learning across AI, technology, and professional development.
-                    </p>
+                <div class="section-hud-head reveal-hud">
+                    <div class="hud-index"><span>SECTOR 07</span><em>// 3D CYLINDER GALLERY</em></div>
+                    <h2>Certifications</h2>
+                    <p>Drag or use the controls to rotate the 3D cylinder gallery. Every credential opens its original verified document.</p>
                 </div>
 
-                <div class="certs-grid">
-                    <!-- Reviewer ICICST -->
-                    <article class="cert-item reveal-card">
-                        <div class="cert-icon"><i class="fas fa-user-check"></i></div>
-                        <div class="cert-body">
-                            <h3>Reviewer &ndash; ICICST 2026</h3>
-                            <p>Reviewed AI &amp; ML research papers for ICICST 2026.</p>
-                        </div>
-                        <button class="cert-open-btn" onclick="openCertificate('assets/certificates/Hemachandra_Reviewer.pdf','Reviewer – ICICST 2026')">
-                            <i class="fas fa-certificate"></i> View Certificate
-                        </button>
-                    </article>
+                <div class="cylinder-stage" id="cylinderStage">
+                    <div class="cylinder-viewport">
+                        <div class="cylinder-ring" id="cylinderRing">
+                            <!-- Card 0: Reviewer ICICST -->
+                            <article class="cylinder-card is-front" data-index="0">
+                                <div class="panel-icon"><i class="fas fa-user-check"></i></div>
+                                <span class="mono-xs cyan">CREDENTIAL 01</span>
+                                <h3>Reviewer &ndash; ICICST 2026</h3>
+                                <p>Reviewed AI &amp; ML research papers for ICICST 2026.</p>
+                                <button type="button" class="hud-btn-sm" onclick="openCertificate('assets/certificates/Hemachandra_Reviewer.pdf','Reviewer – ICICST 2026')">
+                                    <i class="fas fa-certificate"></i> Certificate
+                                </button>
+                            </article>
 
-                    <!-- Presentation ICICST -->
-                    <article class="cert-item reveal-card">
-                        <div class="cert-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                        <div class="cert-body">
-                            <h3>ICICST 2026 Presentation</h3>
-                            <p>Presented my Android Malware Detection research paper.</p>
-                        </div>
-                        <button class="cert-open-btn" onclick="openCertificate('assets/certificates/Hemachandra_ICICST.pdf','ICICST 2026 Presentation')">
-                            <i class="fas fa-certificate"></i> View Certificate
-                        </button>
-                    </article>
+                            <!-- Card 1: ICICST Presentation -->
+                            <article class="cylinder-card" data-index="1">
+                                <div class="panel-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                                <span class="mono-xs cyan">CREDENTIAL 02</span>
+                                <h3>ICICST 2026 Presentation</h3>
+                                <p>Presented my Android Malware Detection research paper.</p>
+                                <button type="button" class="hud-btn-sm" onclick="openCertificate('assets/certificates/Hemachandra_ICICST.pdf','ICICST 2026 Presentation')">
+                                    <i class="fas fa-certificate"></i> Certificate
+                                </button>
+                            </article>
 
-                    <!-- Coursera -->
-                    <article class="cert-item reveal-card">
-                        <div class="cert-icon"><i class="fas fa-robot"></i></div>
-                        <div class="cert-body">
-                            <h3>Generative AI for Everyone</h3>
-                            <p>Coursera course on Generative AI and Large Language Models.</p>
-                        </div>
-                        <button class="cert-open-btn" onclick="openCertificate('assets/certificates/Generative_AI_Cert.pdf','Generative AI for Everyone')">
-                            <i class="fas fa-certificate"></i> View Certificate
-                        </button>
-                    </article>
+                            <!-- Card 2: Coursera Generative AI -->
+                            <article class="cylinder-card" data-index="2">
+                                <div class="panel-icon"><i class="fas fa-robot"></i></div>
+                                <span class="mono-xs cyan">CREDENTIAL 03</span>
+                                <h3>Generative AI for Everyone</h3>
+                                <p>Coursera course on Generative AI and Large Language Models.</p>
+                                <button type="button" class="hud-btn-sm" onclick="openCertificate('assets/certificates/Generative_AI_Cert.pdf','Generative AI for Everyone')">
+                                    <i class="fas fa-certificate"></i> Certificate
+                                </button>
+                            </article>
 
-                    <!-- Document AI -->
-                    <article class="cert-item reveal-card">
-                        <div class="cert-icon"><i class="fas fa-file-alt"></i></div>
-                        <div class="cert-body">
-                            <h3>Document AI</h3>
-                            <p>DeepLearning.AI course on OCR and Agentic Document Extraction.</p>
-                        </div>
-                        <span class="cert-completed-pill"><i class="fas fa-check"></i> Completed</span>
-                    </article>
+                            <!-- Card 3: Document AI -->
+                            <article class="cylinder-card" data-index="3">
+                                <div class="panel-icon"><i class="fas fa-file-alt"></i></div>
+                                <span class="mono-xs cyan">CREDENTIAL 04</span>
+                                <h3>Document AI</h3>
+                                <p>DeepLearning.AI course on OCR and Agentic Document Extraction.</p>
+                                <span class="status-badge live">Completed</span>
+                            </article>
 
-                    <!-- CE2CT Reviewer -->
-                    <article class="cert-item reveal-card">
-                        <div class="cert-icon"><i class="fas fa-user-check"></i></div>
-                        <div class="cert-body">
-                            <h3>CE2CT 2026 Reviewer</h3>
-                            <p>Reviewed AI and Machine Learning research papers for the CE2CT 2026 International Conference.</p>
+                            <!-- Card 4: CE2CT Reviewer -->
+                            <article class="cylinder-card" data-index="4">
+                                <div class="panel-icon"><i class="fas fa-user-check"></i></div>
+                                <span class="mono-xs cyan">CREDENTIAL 05</span>
+                                <h3>CE2CT 2026 Reviewer</h3>
+                                <p>Reviewed AI and Machine Learning research papers for the CE2CT 2026 International Conference.</p>
+                                <button type="button" class="hud-btn-sm" onclick="openCertificate('assets/images/CE2CT_certificate.jpeg','CE2CT 2026 Reviewer Certificate')">
+                                    <i class="fas fa-certificate"></i> Certificate
+                                </button>
+                            </article>
                         </div>
-                        <button class="cert-open-btn" onclick="openCertificate('assets/images/CE2CT_certificate.jpeg','CE2CT 2026 Reviewer Certificate')">
-                            <i class="fas fa-certificate"></i> View Certificate
-                        </button>
-                    </article>
+                    </div>
+
+                    <div class="cylinder-controls">
+                        <button type="button" class="hud-icon-btn" id="cylPrev" aria-label="Previous certificate"><i class="fas fa-chevron-left"></i></button>
+                        <span class="mono-xs" id="cylIndicator">DRAG OR CLICK TO ROTATE // 1 OF 5</span>
+                        <button type="button" class="hud-icon-btn" id="cylNext" aria-label="Next certificate"><i class="fas fa-chevron-right"></i></button>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= 08. CONTACT SECTION (DARK) ================= -->
-        <section id="Contact" class="contact-section theme-dark">
-            <div class="container">
-                <div class="section-header dark-header reveal-block">
-                    <div class="section-index-row">
-                        <span class="section-num">07</span>
-                        <span class="section-tag">GET IN TOUCH</span>
-                    </div>
-                    <h2 class="section-title">Let&rsquo;s Connect.</h2>
-                    <p class="section-lead">
-                        I&rsquo;m open to connecting about technology and management opportunities, business operations, product coordination, AI governance, project initiatives, and research collaborations.
-                    </p>
+        <!-- ================= 07. CONTACT & RESUME (AGENTIC INTERFACE CONSTRUCTION) ================= -->
+        <section id="Contact" class="hud-section flythrough-section agentic-section" data-agent-section="contact">
+            <div class="container agentic-stage" id="contactStage">
+                <div class="agent-cursor" id="contactAgentCursor" aria-hidden="true">
+                    <i class="fas fa-location-arrow"></i>
+                    <span>AI_AGENT // CONNECT</span>
                 </div>
 
-                <div class="contact-grid">
-                    <div class="contact-panel reveal-card">
-                        <h3>Get In Touch</h3>
-                        <p class="contact-sub">
-                            Feel free to reach out for professional opportunities, technology and business initiatives, product or project collaboration, and research discussions.
-                        </p>
+                <div class="section-hud-head reveal-hud">
+                    <div class="hud-index"><span>SECTOR 07</span><em>// TRANSMISSION</em></div>
+                    <h2>Let&rsquo;s Connect</h2>
+                    <p>I&rsquo;m open to connecting about technology and management opportunities, business operations, product coordination, AI governance, project initiatives, and research collaborations.</p>
+                </div>
 
-                        <div class="contact-channels">
-                            <a href="mailto:hemachandrajoy176@gmail.com" class="channel-row">
-                                <div class="channel-icon"><i class="fas fa-envelope"></i></div>
-                                <div class="channel-text">
-                                    <span class="channel-label">Email</span>
-                                    <strong>hemachandrajoy176@gmail.com</strong>
-                                </div>
-                                <i class="fas fa-arrow-up-right-from-square channel-arrow"></i>
-                            </a>
+                <div class="contact-agent-workspace" id="contactWorkspace">
+                    <canvas class="contact-nodes-canvas" id="contactNodesCanvas" aria-hidden="true"></canvas>
 
-                            <a href="https://www.linkedin.com/in/hemachandra-venk/" target="_blank" rel="noopener noreferrer" class="channel-row">
-                                <div class="channel-icon"><i class="fab fa-linkedin-in"></i></div>
-                                <div class="channel-text">
-                                    <span class="channel-label">LinkedIn</span>
-                                    <strong>linkedin.com/in/hemachandra-venk</strong>
-                                </div>
-                                <i class="fas fa-arrow-up-right-from-square channel-arrow"></i>
-                            </a>
+                    <div class="contact-grid">
+                        <div class="hud-panel contact-build-panel liquid-target" id="contactInfoPanel">
+                            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                            <div class="panel-head">
+                                <span class="mono-xs cyan" id="contactBuildStatus">LINK_INTERFACE // STANDBY</span>
+                                <span class="pulse-dot"></span>
+                            </div>
+                            <h3>Get In Touch</h3>
+                            <p>Feel free to reach out for professional opportunities, technology and business initiatives, product or project collaboration, and research discussions.</p>
 
-                            <a href="https://github.com/Hemachandra-P" target="_blank" rel="noopener noreferrer" class="channel-row">
-                                <div class="channel-icon"><i class="fab fa-github"></i></div>
-                                <div class="channel-text">
-                                    <span class="channel-label">GitHub</span>
-                                    <strong>github.com/Hemachandra-P</strong>
-                                </div>
-                                <i class="fas fa-arrow-up-right-from-square channel-arrow"></i>
+                            <div class="channel-list">
+                                <a href="mailto:hemachandrajoy176@gmail.com" class="channel-item agent-node" id="contactEmailNode">
+                                    <i class="fas fa-envelope"></i>
+                                    <div><span class="mono-xs">EMAIL</span><strong>hemachandrajoy176@gmail.com</strong></div>
+                                    <span class="node-pulse" aria-hidden="true"></span>
+                                </a>
+                                <a href="https://www.linkedin.com/in/hemachandra-venk/" target="_blank" rel="noopener noreferrer" class="channel-item agent-node" id="contactLinkedInNode">
+                                    <i class="fab fa-linkedin-in"></i>
+                                    <div><span class="mono-xs">LINKEDIN</span><strong>linkedin.com/in/hemachandra-venk</strong></div>
+                                    <span class="node-pulse" aria-hidden="true"></span>
+                                </a>
+                                <a href="https://github.com/Hemachandra-P" target="_blank" rel="noopener noreferrer" class="channel-item agent-node" id="contactGitHubNode">
+                                    <i class="fab fa-github"></i>
+                                    <div><span class="mono-xs">GITHUB</span><strong>github.com/Hemachandra-P</strong></div>
+                                    <span class="node-pulse" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="hud-panel resume-card contact-build-panel liquid-target" id="contactResumePanel">
+                            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                            <div class="panel-icon"><i class="fas fa-file-alt"></i></div>
+                            <h3>Resume</h3>
+                            <p>Download my latest resume for details about my education, technology and business operations experience, projects, research, and skills.</p>
+                            <a href="assets/resume/New_resume_july_AI.pdf" target="_blank" rel="noopener noreferrer" class="hud-btn-primary magnetic agent-node" id="contactResumeBtn">
+                                <i class="fas fa-download"></i>
+                                <span>Download Resume</span>
                             </a>
                         </div>
-                    </div>
-
-                    <div class="resume-panel reveal-card">
-                        <div class="resume-icon-wrap">
-                            <i class="fas fa-file-alt"></i>
-                        </div>
-                        <h3>Resume</h3>
-                        <p>
-                            Download my latest resume for details about my education, technology and business operations experience, projects, research, and skills.
-                        </p>
-                        <a href="assets/resume/New_resume_july_AI.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic">
-                            <i class="fas fa-download"></i>
-                            <span>Download Resume</span>
-                        </a>
                     </div>
                 </div>
             </div>
@@ -1113,68 +882,51 @@
     </main>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="site-footer theme-dark">
+    <footer class="hud-footer">
         <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a href="https://www.youtube.com/@WeRdevelopers" target="_blank" rel="noopener noreferrer" class="footer-logo">Hemachandra</a>
+            <div class="footer-row">
+                <div>
+                    <a href="https://www.youtube.com/@WeRdevelopers" target="_blank" rel="noopener noreferrer" class="footer-brand">HEMACHANDRA</a>
                     <p>Technology &amp; Management | Operations &amp; Technology | AI Governance | Product Coordination</p>
-                    <a href="https://orven-showcase-website.vercel.app/" target="_blank" rel="noopener noreferrer" class="orven-pill">
-                        <i class="fas fa-rocket"></i>
-                        My Product &mdash; ORVEN Operations &amp; Technology Platform
+                    <a href="https://orven-showcase-website.vercel.app/" target="_blank" rel="noopener noreferrer" class="orven-chip">
+                        <i class="fas fa-rocket"></i> My Product &mdash; ORVEN Operations &amp; Technology Platform
                     </a>
                 </div>
-
                 <div class="footer-socials">
-                    <a href="https://github.com/Hemachandra-P" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/hemachandra-venk/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="mailto:hemachandrajoy176@gmail.com" class="social-btn" aria-label="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="https://www.instagram.com/hemachandra_perigisetty" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
-                        <i class="fab fa-instagram"></i>
-                    </a>
+                    <a href="https://github.com/Hemachandra-P" target="_blank" rel="noopener noreferrer" class="hud-icon-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/hemachandra-venk/" target="_blank" rel="noopener noreferrer" class="hud-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:hemachandrajoy176@gmail.com" class="hud-icon-btn" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.instagram.com/hemachandra_perigisetty" target="_blank" rel="noopener noreferrer" class="hud-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
-
-            <div class="footer-bottom">
+            <div class="footer-copy">
                 <p>&copy; <span id="currentYear"></span> <strong>Venkata Hemachandra Perigisetty</strong>. All rights reserved.</p>
-                <p class="footer-credit">Designed &amp; Developed by Hemachandra</p>
+                <p>Designed &amp; Developed by Hemachandra</p>
             </div>
         </div>
     </footer>
 
-    <!-- Scroll to Top -->
-    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
-        <i class="fas fa-chevron-up"></i>
-    </button>
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
 
     <!-- ================= PROJECT DETAILS MODAL ================= -->
     <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
-        <div class="modal-card project-modal-card">
-            <button class="modal-close" onclick="closeProject()" aria-label="Close project details">
-                <i class="fas fa-times"></i>
-            </button>
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeProject()" aria-label="Close project details"><i class="fas fa-times"></i></button>
             <div id="modalContent"></div>
         </div>
     </div>
 
     <!-- ================= CERTIFICATE MODAL ================= -->
     <div id="certificateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="certificateTitle">
-        <div class="modal-card certificate-modal-card">
-            <button class="modal-close" onclick="closeCertificate()" aria-label="Close certificate viewer">
-                <i class="fas fa-times"></i>
-            </button>
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeCertificate()" aria-label="Close certificate viewer"><i class="fas fa-times"></i></button>
             <h2 id="certificateTitle"></h2>
             <div id="certificateViewer"></div>
         </div>
     </div>
 
-    <!-- GSAP + ScrollTrigger -->
+    <!-- Three.js, GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
